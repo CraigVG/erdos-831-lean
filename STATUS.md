@@ -106,3 +106,10 @@ Six-point deletion assembly. Lean proves six_of_local for the upstream h(6), ass
 Every archived five-point geometric implication checked on Lean 4.35.0: 2,330 unique cases, 2,330 valid axiom reports. Median per input 6.07 s, maximum 7.18 s, 2,234,612 KiB peak RSS; summed worker wall time 14,193.38 s. Bulk arithmetic replay started only after this complete set passed. Each arithmetic result is checked together with its geometric bridge and exported as a theorem of the common Excluded predicate.
 
 The six-point replay exposed an equality-only case of cvc5's arithmetic sum-of-upper-bounds rule. The pinned reconstruction supplied a proof of equality where the conclusion required a non-strict inequality. Lean rejected it. The local reconstruction in Replay/SixReplay/EqualitySum.lean now derives the required inequality by le_of_eq. Both originally rejected cases for word 0010120311 (orders 1023 and 1032) then produced kernel-checked geometric exclusions with the three standard axioms.
+
+The classification is now complete conditional on exactly the archived 2,330 geometric exclusions. Lean recomputes the 513 orbit masks and proves their union covers all 1,048,576 labelled words. The geometric prefilters and all 24 rank permutations reduce each surviving row to one of the 46 retained inputs or an entry in the rejected list. The final classification build with cached per-orbit modules used 59.65 s and peaked at 3,113,668 KiB after splitting the million-bit union into 17 blocks. The Lean kernel also accepted an assembly pilot importing 16 checked exclusions including a repaired equality-only sum.
+
+```
+'Erdos831.RankedPlane.Coverage.full' depends on axioms: [propext, Quot.sound]
+'Erdos831.RankedPlane.lower_six_of_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

@@ -1,0 +1,277 @@
+module
+
+public import Erdos831.FourCoverage.Result
+public import Erdos831.Filters.Part0
+public import Erdos831.Filters.Part1
+public import Erdos831.Filters.Part2
+public import Erdos831.Filters.Part3
+public import Erdos831.Filters.Part4
+public import Erdos831.Filters.Part5
+public import Erdos831.Filters.Part6
+public import Erdos831.Filters.Part7
+public import Erdos831.Filters.Part8
+public import Erdos831.Filters.Part9
+public import Erdos831.Filters.Part10
+public import Erdos831.Filters.Part11
+public import Erdos831.Filters.Part12
+public import Erdos831.Filters.Part13
+public import Erdos831.Filters.Part14
+public import Erdos831.Filters.Part15
+public import Erdos831.Filters.Part16
+public import Erdos831.Filters.Part17
+public import Erdos831.Filters.Part18
+public import Erdos831.Filters.Part19
+public import Erdos831.Filters.Part20
+public import Erdos831.Filters.Part21
+public import Erdos831.Filters.Part22
+public import Erdos831.Filters.Part23
+public import Erdos831.Filters.Part24
+public import Erdos831.Filters.Part25
+public import Erdos831.Filters.Part26
+public import Erdos831.Filters.Part27
+public import Erdos831.Filters.Part28
+public import Erdos831.Filters.Part29
+public import Erdos831.Filters.Part30
+public import Erdos831.Filters.Part31
+public import Erdos831.Filters.Part32
+public import Erdos831.Filters.Part33
+public import Erdos831.Filters.Part34
+public import Erdos831.Filters.Part35
+public import Erdos831.Filters.Part36
+public import Erdos831.Filters.Part37
+public import Erdos831.Filters.Part38
+public import Erdos831.Filters.Part39
+public import Erdos831.Filters.Part40
+public import Erdos831.Filters.Part41
+public import Erdos831.Filters.Part42
+public import Erdos831.Filters.Part43
+public import Erdos831.Filters.Part44
+public import Erdos831.Filters.Part45
+public import Erdos831.Filters.Part46
+public import Erdos831.Filters.Part47
+public import Erdos831.Filters.Part48
+public import Erdos831.Filters.Part49
+public import Erdos831.Filters.Part50
+public import Erdos831.Filters.Part51
+public import Erdos831.Filters.Part52
+public import Erdos831.Filters.Part53
+public import Erdos831.Filters.Part54
+public import Erdos831.Filters.Part55
+public import Erdos831.Filters.Part56
+public import Erdos831.Filters.Part57
+public import Erdos831.Filters.Part58
+public import Erdos831.Filters.Part59
+public import Erdos831.Filters.Part60
+public import Erdos831.Filters.Part61
+public import Erdos831.Filters.Part62
+public import Erdos831.Filters.Part63
+public import Erdos831.Filters.Part64
+public import Erdos831.Filters.Part65
+public import Erdos831.Filters.Part66
+public import Erdos831.Filters.Part67
+public import Erdos831.Filters.Part68
+public import Erdos831.Filters.Part69
+public import Erdos831.Filters.Part70
+public import Erdos831.Filters.Part71
+public import Erdos831.Filters.Part72
+public import Erdos831.Filters.Part73
+public import Erdos831.Filters.Part74
+public import Erdos831.Filters.Part75
+public import Erdos831.Filters.Part76
+public import Erdos831.Filters.Part77
+public import Erdos831.Filters.Part78
+public import Erdos831.Filters.Part79
+public import Erdos831.Filters.Part80
+public import Erdos831.Filters.Part81
+public import Erdos831.Filters.Part82
+public import Erdos831.Filters.Part83
+public import Erdos831.Filters.Part84
+public import Erdos831.Filters.Part85
+public import Erdos831.Filters.Part86
+public import Erdos831.Filters.Part87
+public import Erdos831.Filters.Part88
+public import Erdos831.Filters.Part89
+public import Erdos831.Filters.Part90
+public import Erdos831.Filters.Part91
+public import Erdos831.Filters.Part92
+public import Erdos831.Filters.Part93
+public import Erdos831.Filters.Part94
+public import Erdos831.Filters.Part95
+public import Erdos831.Filters.Part96
+public import Erdos831.Filters.Part97
+public import Erdos831.Filters.Part98
+public import Erdos831.Filters.Part99
+public import Erdos831.Filters.Part100
+public import Erdos831.Filters.Part101
+public import Erdos831.Filters.Part102
+public import Erdos831.Filters.Part103
+public import Erdos831.Filters.Part104
+public import Erdos831.Filters.Part105
+public import Erdos831.Filters.Part106
+public import Erdos831.Filters.Part107
+public import Erdos831.Filters.Part108
+public import Erdos831.Filters.Part109
+public import Erdos831.Filters.Part110
+public import Erdos831.Filters.Part111
+public import Erdos831.Filters.Part112
+public import Erdos831.Filters.Part113
+public import Erdos831.Filters.Part114
+public import Erdos831.Filters.Part115
+public import Erdos831.Filters.Part116
+public import Erdos831.Filters.Part117
+public import Erdos831.Filters.Part118
+public import Erdos831.Filters.Part119
+public import Erdos831.Filters.Part120
+public import Erdos831.Filters.Part121
+public import Erdos831.Filters.Part122
+public import Erdos831.Filters.Part123
+public import Erdos831.Filters.Part124
+public import Erdos831.Filters.Part125
+public import Erdos831.Filters.Part126
+public import Erdos831.Filters.Part127
+public import Erdos831.Filters.Part128
+
+@[expose] public section
+namespace Erdos831.RankedPlane.Filters
+set_option maxRecDepth 65536
+set_option maxHeartbeats 8000000
+private def Classified (ss : List (List (List Nat) × Nat)) :=
+  ∀ s ∈ ss, ∀ r ∈ s.1, r.length = 10 ∧ Allowed r
+private theorem addShard {rows value tail} (head : ∀ r ∈ rows, r.length = 10 ∧ Allowed r)
+    (rest : Classified tail) : Classified ((rows,value)::tail) :=
+  List.forall_mem_cons.mpr ⟨head,rest⟩
+private theorem allShards : Classified Coverage.shards :=
+  addShard part0 <|
+  addShard part1 <|
+  addShard part2 <|
+  addShard part3 <|
+  addShard part4 <|
+  addShard part5 <|
+  addShard part6 <|
+  addShard part7 <|
+  addShard part8 <|
+  addShard part9 <|
+  addShard part10 <|
+  addShard part11 <|
+  addShard part12 <|
+  addShard part13 <|
+  addShard part14 <|
+  addShard part15 <|
+  addShard part16 <|
+  addShard part17 <|
+  addShard part18 <|
+  addShard part19 <|
+  addShard part20 <|
+  addShard part21 <|
+  addShard part22 <|
+  addShard part23 <|
+  addShard part24 <|
+  addShard part25 <|
+  addShard part26 <|
+  addShard part27 <|
+  addShard part28 <|
+  addShard part29 <|
+  addShard part30 <|
+  addShard part31 <|
+  addShard part32 <|
+  addShard part33 <|
+  addShard part34 <|
+  addShard part35 <|
+  addShard part36 <|
+  addShard part37 <|
+  addShard part38 <|
+  addShard part39 <|
+  addShard part40 <|
+  addShard part41 <|
+  addShard part42 <|
+  addShard part43 <|
+  addShard part44 <|
+  addShard part45 <|
+  addShard part46 <|
+  addShard part47 <|
+  addShard part48 <|
+  addShard part49 <|
+  addShard part50 <|
+  addShard part51 <|
+  addShard part52 <|
+  addShard part53 <|
+  addShard part54 <|
+  addShard part55 <|
+  addShard part56 <|
+  addShard part57 <|
+  addShard part58 <|
+  addShard part59 <|
+  addShard part60 <|
+  addShard part61 <|
+  addShard part62 <|
+  addShard part63 <|
+  addShard part64 <|
+  addShard part65 <|
+  addShard part66 <|
+  addShard part67 <|
+  addShard part68 <|
+  addShard part69 <|
+  addShard part70 <|
+  addShard part71 <|
+  addShard part72 <|
+  addShard part73 <|
+  addShard part74 <|
+  addShard part75 <|
+  addShard part76 <|
+  addShard part77 <|
+  addShard part78 <|
+  addShard part79 <|
+  addShard part80 <|
+  addShard part81 <|
+  addShard part82 <|
+  addShard part83 <|
+  addShard part84 <|
+  addShard part85 <|
+  addShard part86 <|
+  addShard part87 <|
+  addShard part88 <|
+  addShard part89 <|
+  addShard part90 <|
+  addShard part91 <|
+  addShard part92 <|
+  addShard part93 <|
+  addShard part94 <|
+  addShard part95 <|
+  addShard part96 <|
+  addShard part97 <|
+  addShard part98 <|
+  addShard part99 <|
+  addShard part100 <|
+  addShard part101 <|
+  addShard part102 <|
+  addShard part103 <|
+  addShard part104 <|
+  addShard part105 <|
+  addShard part106 <|
+  addShard part107 <|
+  addShard part108 <|
+  addShard part109 <|
+  addShard part110 <|
+  addShard part111 <|
+  addShard part112 <|
+  addShard part113 <|
+  addShard part114 <|
+  addShard part115 <|
+  addShard part116 <|
+  addShard part117 <|
+  addShard part118 <|
+  addShard part119 <|
+  addShard part120 <|
+  addShard part121 <|
+  addShard part122 <|
+  addShard part123 <|
+  addShard part124 <|
+  addShard part125 <|
+  addShard part126 <|
+  addShard part127 <|
+  addShard part128 <|
+  fun _ h => False.elim (List.not_mem_nil h)
+theorem classify (r) (hr : r ∈ Coverage.shards.flatMap Prod.fst) : r.length=10 ∧ Allowed r := by
+  obtain ⟨s,hs,hr⟩ := List.mem_flatMap.mp hr
+  exact allShards s hs r hr
+end Erdos831.RankedPlane.Filters

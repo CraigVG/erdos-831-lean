@@ -79,13 +79,20 @@ def build(transcript,out):
         lines+=['end Erdos831.RankedPlane.Filters']
         (out/f'Part{g}.lean').write_text('\n'.join(lines)+'\n')
         shards.append(g)
+    result(out,shards,base)
+
+def result(out,shards,base):
     lines=base[:]
     lines[2:3]=['public import Erdos831.FourCoverage.Result']+[f'public import Erdos831.Filters.Part{g}' for g in shards]
-    lines+=['theorem classify (r) (hr : r ∈ Coverage.shards.flatMap Prod.fst) : r.length=10 ∧ Allowed r := by',
-            '  obtain ⟨s,hs,hr⟩ := List.mem_flatMap.mp hr',
-            '  simp only [Coverage.shards,List.mem_cons,List.not_mem_nil,or_false] at hs',
-            '  rcases hs with '+' | '.join('rfl' for _ in shards)]
-    lines += [f'  · exact part{g} _ hr' for g in shards]
+    lines+=['private def Classified (ss : List (List (List Nat) × Nat)) :=',
+            '  ∀ s ∈ ss, ∀ r ∈ s.1, r.length = 10 ∧ Allowed r',
+            'private theorem addShard {rows value tail} (head : ∀ r ∈ rows, r.length = 10 ∧ Allowed r)',
+            '    (rest : Classified tail) : Classified ((rows,value)::tail) :=',
+            '  List.forall_mem_cons.mpr ⟨head,rest⟩',
+            'private theorem allShards : Classified Coverage.shards :=']
+    lines += [f'  addShard part{g} <|' for g in shards] + ['  fun _ h => False.elim (List.not_mem_nil h)']
+    lines += ['theorem classify (r) (hr : r ∈ Coverage.shards.flatMap Prod.fst) : r.length=10 ∧ Allowed r := by',
+              '  obtain ⟨s,hs,hr⟩ := List.mem_flatMap.mp hr','  exact allShards s hs r hr']
     lines += ['end Erdos831.RankedPlane.Filters']
     (out/'Result.lean').write_text('\n'.join(lines)+'\n')
 

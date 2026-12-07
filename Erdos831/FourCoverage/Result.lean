@@ -1,0 +1,164 @@
+module
+
+public import Erdos831.FourCoverage.Block0
+public import Erdos831.FourCoverage.Block1
+public import Erdos831.FourCoverage.Block2
+public import Erdos831.FourCoverage.Block3
+public import Erdos831.FourCoverage.Block4
+public import Erdos831.FourCoverage.Block5
+public import Erdos831.FourCoverage.Block6
+public import Erdos831.FourCoverage.Block7
+public import Erdos831.FourCoverage.Block8
+public import Erdos831.FourCoverage.Block9
+public import Erdos831.FourCoverage.Block10
+public import Erdos831.FourCoverage.Block11
+public import Erdos831.FourCoverage.Block12
+public import Erdos831.FourCoverage.Block13
+public import Erdos831.FourCoverage.Block14
+public import Erdos831.FourCoverage.Block15
+public import Erdos831.FourCoverage.Block16
+
+@[expose] public section
+namespace Erdos831.RankedPlane.Coverage
+set_option maxRecDepth 65536
+set_option maxHeartbeats 8000000
+def shards : List (List (List Nat) × Nat) := [(rows0,value0),(rows1,value1),(rows2,value2),(rows3,value3),(rows4,value4),(rows5,value5),(rows6,value6),(rows7,value7),(rows8,value8),(rows9,value9),(rows10,value10),(rows11,value11),(rows12,value12),(rows13,value13),(rows14,value14),(rows15,value15),(rows16,value16),(rows17,value17),(rows18,value18),(rows19,value19),(rows20,value20),(rows21,value21),(rows22,value22),(rows23,value23),(rows24,value24),(rows25,value25),(rows26,value26),(rows27,value27),(rows28,value28),(rows29,value29),(rows30,value30),(rows31,value31),(rows32,value32),(rows33,value33),(rows34,value34),(rows35,value35),(rows36,value36),(rows37,value37),(rows38,value38),(rows39,value39),(rows40,value40),(rows41,value41),(rows42,value42),(rows43,value43),(rows44,value44),(rows45,value45),(rows46,value46),(rows47,value47),(rows48,value48),(rows49,value49),(rows50,value50),(rows51,value51),(rows52,value52),(rows53,value53),(rows54,value54),(rows55,value55),(rows56,value56),(rows57,value57),(rows58,value58),(rows59,value59),(rows60,value60),(rows61,value61),(rows62,value62),(rows63,value63),(rows64,value64),(rows65,value65),(rows66,value66),(rows67,value67),(rows68,value68),(rows69,value69),(rows70,value70),(rows71,value71),(rows72,value72),(rows73,value73),(rows74,value74),(rows75,value75),(rows76,value76),(rows77,value77),(rows78,value78),(rows79,value79),(rows80,value80),(rows81,value81),(rows82,value82),(rows83,value83),(rows84,value84),(rows85,value85),(rows86,value86),(rows87,value87),(rows88,value88),(rows89,value89),(rows90,value90),(rows91,value91),(rows92,value92),(rows93,value93),(rows94,value94),(rows95,value95),(rows96,value96),(rows97,value97),(rows98,value98),(rows99,value99),(rows100,value100),(rows101,value101),(rows102,value102),(rows103,value103),(rows104,value104),(rows105,value105),(rows106,value106),(rows107,value107),(rows108,value108),(rows109,value109),(rows110,value110),(rows111,value111),(rows112,value112),(rows113,value113),(rows114,value114),(rows115,value115),(rows116,value116),(rows117,value117),(rows118,value118),(rows119,value119),(rows120,value120),(rows121,value121),(rows122,value122),(rows123,value123),(rows124,value124),(rows125,value125),(rows126,value126),(rows127,value127),(rows128,value128)]
+private def Covers (ss : List (List (List Nat) × Nat)) := ∀ s ∈ ss, maskOf s.1 = s.2
+private theorem addShard {rows value tail} (head : maskOf rows = value) (rest : Covers tail) :
+    Covers ((rows,value)::tail) := List.forall_mem_cons.mpr ⟨head,rest⟩
+theorem correct : ∀ s ∈ shards, maskOf s.1 = s.2 :=
+  addShard check0 <|
+  addShard check1 <|
+  addShard check2 <|
+  addShard check3 <|
+  addShard check4 <|
+  addShard check5 <|
+  addShard check6 <|
+  addShard check7 <|
+  addShard check8 <|
+  addShard check9 <|
+  addShard check10 <|
+  addShard check11 <|
+  addShard check12 <|
+  addShard check13 <|
+  addShard check14 <|
+  addShard check15 <|
+  addShard check16 <|
+  addShard check17 <|
+  addShard check18 <|
+  addShard check19 <|
+  addShard check20 <|
+  addShard check21 <|
+  addShard check22 <|
+  addShard check23 <|
+  addShard check24 <|
+  addShard check25 <|
+  addShard check26 <|
+  addShard check27 <|
+  addShard check28 <|
+  addShard check29 <|
+  addShard check30 <|
+  addShard check31 <|
+  addShard check32 <|
+  addShard check33 <|
+  addShard check34 <|
+  addShard check35 <|
+  addShard check36 <|
+  addShard check37 <|
+  addShard check38 <|
+  addShard check39 <|
+  addShard check40 <|
+  addShard check41 <|
+  addShard check42 <|
+  addShard check43 <|
+  addShard check44 <|
+  addShard check45 <|
+  addShard check46 <|
+  addShard check47 <|
+  addShard check48 <|
+  addShard check49 <|
+  addShard check50 <|
+  addShard check51 <|
+  addShard check52 <|
+  addShard check53 <|
+  addShard check54 <|
+  addShard check55 <|
+  addShard check56 <|
+  addShard check57 <|
+  addShard check58 <|
+  addShard check59 <|
+  addShard check60 <|
+  addShard check61 <|
+  addShard check62 <|
+  addShard check63 <|
+  addShard check64 <|
+  addShard check65 <|
+  addShard check66 <|
+  addShard check67 <|
+  addShard check68 <|
+  addShard check69 <|
+  addShard check70 <|
+  addShard check71 <|
+  addShard check72 <|
+  addShard check73 <|
+  addShard check74 <|
+  addShard check75 <|
+  addShard check76 <|
+  addShard check77 <|
+  addShard check78 <|
+  addShard check79 <|
+  addShard check80 <|
+  addShard check81 <|
+  addShard check82 <|
+  addShard check83 <|
+  addShard check84 <|
+  addShard check85 <|
+  addShard check86 <|
+  addShard check87 <|
+  addShard check88 <|
+  addShard check89 <|
+  addShard check90 <|
+  addShard check91 <|
+  addShard check92 <|
+  addShard check93 <|
+  addShard check94 <|
+  addShard check95 <|
+  addShard check96 <|
+  addShard check97 <|
+  addShard check98 <|
+  addShard check99 <|
+  addShard check100 <|
+  addShard check101 <|
+  addShard check102 <|
+  addShard check103 <|
+  addShard check104 <|
+  addShard check105 <|
+  addShard check106 <|
+  addShard check107 <|
+  addShard check108 <|
+  addShard check109 <|
+  addShard check110 <|
+  addShard check111 <|
+  addShard check112 <|
+  addShard check113 <|
+  addShard check114 <|
+  addShard check115 <|
+  addShard check116 <|
+  addShard check117 <|
+  addShard check118 <|
+  addShard check119 <|
+  addShard check120 <|
+  addShard check121 <|
+  addShard check122 <|
+  addShard check123 <|
+  addShard check124 <|
+  addShard check125 <|
+  addShard check126 <|
+  addShard check127 <|
+  addShard check128 <|
+  fun _ h => False.elim (List.not_mem_nil h)
+theorem full : groupBits (shards.map Prod.snd) = 2^(4^10)-1 := by
+  change groupBits (batch0 ++ batch1 ++ batch2 ++ batch3 ++ batch4 ++ batch5 ++ batch6 ++ batch7 ++ batch8 ++ batch9 ++ batch10 ++ batch11 ++ batch12 ++ batch13 ++ batch14 ++ batch15 ++ batch16 ++ []) = bound0
+  exact prefix0 (prefix1 (prefix2 (prefix3 (prefix4 (prefix5 (prefix6 (prefix7 (prefix8 (prefix9 (prefix10 (prefix11 (prefix12 (prefix13 (prefix14 (prefix15 (prefix16 (rfl)))))))))))))))))
+#print axioms full
+end Erdos831.RankedPlane.Coverage

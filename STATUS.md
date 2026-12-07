@@ -44,3 +44,5 @@ Stage 2 complete. All three upper bounds and all three exact witness counts are 
 ```
 'Erdos831.Six.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+Stage 3 in progress. LowerFive.chord_rule proves that three distinct circles through two distinct fixed points cannot all have the same radius. LowerFive.exceptional_obstruction proves that the exceptional orbit's two polynomial equations admit no real A,B,C with A²,B² < 1 and A ≠ B. This is the elimination/positivity step only; obtaining these equations from an arbitrary configuration is still required. Lean reports only standard axioms for exceptional_obstruction (22 s incremental build). The archived Singular JSON stores decisions and timings but no polynomial multipliers.

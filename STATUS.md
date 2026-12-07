@@ -32,3 +32,9 @@ The converse inclusion for seven points is checked. Every listed squared radius 
 ```
 'Erdos831.Seven.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+Six-point upper bound checked. The coordinate proof uses the hyperbola parametrization and verifies squared parameters in a tower of two quadratic algebras. The proof checks positivity in the chosen real embedding, parameter injectivity, all forbidden quadruple products, and all triangle-radius identities. Incremental Lake module build 21 s.
+
+```
+'Erdos831.Six.upper_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

@@ -1,0 +1,16 @@
+name = "erdos831-replay"
+version = "0.1.0"
+defaultTargets = ["SixReplay"]
+
+[[require]]
+name = "erdos831"
+path = ".."
+
+[[require]]
+name = "smt"
+git = "https://github.com/ufmg-smite/lean-smt.git"
+rev = "8e85c2e25b0f2b67aa0afc8f8896a1f28069accd"
+
+[[lean_lib]]
+name = "SixReplay"
+plugins = ["@cvc5/cvc5:shared"]

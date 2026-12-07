@@ -5,3 +5,9 @@ The target is the upstream Erdos831.h. Erdos831.lean excerpts the definitions fr
 Setup in progress. Lean v4.33.1 and the corresponding upstream Mathlib revision are pinned. The first acceptance test is a clean build of the definitions and the upstream witness inequality. The next acceptance test is a proof for the five rational points, including the full set of radii in the upstream sphere definition. All six requested bounds remain unchecked. No final axiom reports or build benchmarks yet. No trusted-code shortcut used. No VM created.
 
 Use the smallest five-point proof to decide how to handle the radical witnesses. Lower-bound certificate work follows the upper bounds. Stop expansion for review at one working day or 5,000 net lines without a usable proof. Cloud budget ceiling is $40.
+
+Stage 1 completed. Lake fetched all 2,422 dependency-cache entries requested for the geometry imports. The first project build after cache download took 3.88 s wall time. Lean reported:
+```
+'Erdos831.h_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+This is the upstream witness inequality, without a concrete configuration.

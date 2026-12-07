@@ -21,3 +21,9 @@ The 59,049-word five-point coverage check took about five minutes and used rough
 At one to ten seconds of Lean checking per fixed-sign exclusion, the 104,364 seven-point exclusions alone would cost about 29–290 single-core hours, before proof generation, combinatorial coverage or the other queries. At 16 simultaneous jobs this is 1.8–18.2 hours under ideal scheduling. With a 110 GiB VM and 16 workers, each worker must fit below approximately 6 GiB including overhead. These are planning scenarios. Solver verdict timing cannot establish kernel checking time. If proof size or a missing Lean proof rule prevents replay of a representative query, establish that bottleneck before scaling the solver workflow.
 
 Source: preprint v1.0.1, sections 4–5, and the verification bundle's six-seven/certificate.py, join.py, five.py, signs.py and evidence/. The cloud ceiling for this task is $40.
+
+## First measured results
+
+The conditional six-point join passed a cloud kernel build in 63.03 s. GNU time reported 8,862,768 KiB maximum RSS (8.45 GiB). The input is the 46 ordered rows retained in the primary cvc5 transcript. Lean checks the projected masks against their vertex permutations and exhausts the ten new ranks after fixing the first deletion up to relabelling. This is a check of the join conditional on the local-order list.
+
+Five evenly spaced entries in the sorted list of 2,330 exclusions were tested. With cvc5 1.0.3, two runs returned `unsat` then terminated without a proof. Three returned 315,523–584,242 bytes of Alethe text containing undefined proof steps. With cvc5 1.4.2, the same five queries all emitted proofs (103,955–2,300,443 bytes) without the rule names `undefined`, `hole` or `trust` in the sampled text. The newer output is evidence for investigating proof reconstruction, not a Lean theorem. Input translation and geometric soundness are separate obligations.

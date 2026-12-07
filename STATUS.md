@@ -74,3 +74,11 @@ Stage 3 complete. The five-point equality is proved for the upstream h. A hypoth
 'Erdos831.h_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 The expensive enumeration module took 300 s in the final dependency build. Generated chart source is approximately 612 KiB. No sorry, new axioms or native_decide shortcuts occur in these proofs.
+
+Stage 4 partial results. Lean proves the six-point deletion join for the 46 retained ordered local patterns. It also proves that in a configuration with at most four radii every five-point deletion has exactly the same radius set, and that both h(6) and h(7) are at least four. The join does not prove that all geometric deletions belong to the 46-order list.
+```
+'Erdos831.Join.six_join' depends on axioms: [propext, Quot.sound]
+'Erdos831.all_five_deletions_use_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos831.four_le_h_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos831.four_le_h_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

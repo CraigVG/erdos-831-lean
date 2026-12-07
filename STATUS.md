@@ -128,7 +128,7 @@ gcloud storage ls gs://plexus-168819-erdos831-h6/run-20261207/logs/
 gcloud compute instances describe erdos831-h6-replay-20261207 --zone=us-central1-c --project=plexus-168819 --format='value(status,lastStartTimestamp,lastStopTimestamp)'
 ```
 
-The systemd unit `erdos831-h6.service` runs independently of SSH and starts on boot. It skips verified receipts on the proof disk, retries rejected reconstructions with the equality-sum rule and combines all 2,330 exclusions. Every completed shard contains up to 16 source files, their proof objects, axiom logs and timing receipts. The corresponding JSONL is individually readable under `shards/`. A completed run uploads `final-axioms.txt` and `verified-sources.tar.zst`. A failed run records `logs/driver-error.log`. If preempted, check progress and the remaining stage budget, then restart the same VM.
+The systemd unit `erdos831-h6.service` runs independently of SSH and starts on boot. It skips verified receipts on the proof disk, retries rejected reconstructions with the equality-sum rule and combines all 2,330 exclusions. Every completed shard contains up to 16 source files, their proof objects, axiom logs and timing receipts. The corresponding JSONL is individually readable under `shards/`. A completed run uploads `final-axioms.txt` and `verified-sources.tar.zst`, then powers down the dedicated VM. The separate proof disk and private GCS objects persist. A failed run records `logs/driver-error.log`. If preempted, check progress and the remaining stage budget, then restart the same VM.
 
 ```sh
 gcloud compute instances start erdos831-h6-replay-20261207 --zone=us-central1-c --project=plexus-168819
@@ -157,3 +157,12 @@ gcloud compute disks delete erdos831-order-replay-20261207 --zone=us-central1-c 
 gcloud compute instances list --project=plexus-168819 --filter='name=erdos831-h6-replay-20261207' --format='value(name)'
 gcloud compute disks list --project=plexus-168819 --filter='name=erdos831-order-replay-20261207' --format='value(name)'
 ```
+
+The bucket-writer identity was created only for this job. After deleting the dedicated VM, retire its writer access while keeping the checkpoint bucket readable by the project maintainers.
+
+```sh
+gcloud storage buckets remove-iam-policy-binding gs://plexus-168819-erdos831-h6 --member=serviceAccount:erdos831-h6-replay@plexus-168819.iam.gserviceaccount.com --role=roles/storage.objectAdmin
+gcloud iam service-accounts delete erdos831-h6-replay@plexus-168819.iam.gserviceaccount.com --project=plexus-168819 --quiet
+```
+
+Handoff verified at 21:10 UTC on December 7. The shared machine was preempted after 724 unique exclusions. The dedicated machine imported a saved theorem and printed the three standard axioms, started 44 Lean workers under its boot-enabled systemd unit, and advanced the disk receipt count to 729 unique kernel-checked exclusions with zero unresolved failures. GCS already held 45 complete shards. The shared machine is TERMINATED. The temporary runtime staging disk was detached, deleted and its filtered listing returned empty. The dedicated VM and proof disk remain allocated for the handoff.

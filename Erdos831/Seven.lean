@@ -71,17 +71,36 @@ private theorem rad_table : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → ∃ t
   unfold radiusCodeEq
   decide +kernel
 
-theorem upper_seven : h 7 ≤ 8 := by
-  apply upper_of_coordinates (fun i => emb (coord i)) (fun t => ev (code t))
-  · intro i j eq
-    by_contra ne
-    have tab : ∀ i j : Fin 7, i ≠ j → ∃ k : Fin 7, i ≠ k ∧ j ≠ k := by decide +kernel
-    obtain ⟨k,ik,jk⟩ := tab i j ne
-    have h := mul_ne_zero (Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3))
-      (ev_ne (tri_table i j k ne ik jk))
-    change emb (coord i) = emb (coord j) at eq
-    rw [← det_emb,eq] at h
-    exact h (by simp [det])
+noncomputable def pt (i : Fin 7) := emb (coord i)
+noncomputable def sqRadius (t : Fin 8) := ev (code t)
+
+theorem pt_inj : Function.Injective pt := by
+  intro i j eq
+  by_contra ne
+  have tab : ∀ i j : Fin 7, i ≠ j → ∃ k : Fin 7, i ≠ k ∧ j ≠ k := by decide +kernel
+  obtain ⟨k,ik,jk⟩ := tab i j ne
+  have h := mul_ne_zero (Real.sqrt_ne_zero'.mpr (by norm_num : (0:ℝ)<3))
+    (ev_ne (tri_table i j k ne ik jk))
+  change emb (coord i) = emb (coord j) at eq
+  rw [← det_emb,eq] at h
+  exact h (by simp [det])
+
+theorem code_identity {i j k t} (ht : radiusCodeEq i j k t) :
+    4 * det (pt i) (pt j) (pt k)^2 * sqRadius t =
+      edgeSq (pt i) (pt j) * edgeSq (pt i) (pt k) * edgeSq (pt j) (pt k) := by
+  unfold pt sqRadius
+  have he := congrArg ev ht
+  change ev (mul (12,0) _) = ev (mul _ _) at he
+  simp only [ev_mul] at he
+  have h12 : ev (12,0) = 12 := by norm_num [ev]
+  rw [h12] at he
+  simp only [det_emb,edge_emb,mul_pow,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
+  linear_combination he
+
+theorem properties : (coordinateSet pt).card = 7 ∧ InGeneralPosition (coordinateSet pt : Set ℝ²) ∧
+    circleRadii (coordinateSet pt : Set ℝ²) ⊆ (radiusSet sqRadius : Set ℝ) := by
+  apply coordinate_properties (fun i => emb (coord i)) (fun t => ev (code t))
+  · exact pt_inj
   · intro i j k ij ik jk
     rw [det_emb]
     exact mul_ne_zero (by positivity) (ev_ne (tri_table i j k ij ik jk))
@@ -95,13 +114,40 @@ theorem upper_seven : h 7 ≤ 8 := by
   · intro i j k ij ik jk
     obtain ⟨t,ht⟩ := rad_table i j k ij ik jk
     use t
-    have he := congrArg ev ht
-    change ev (mul (12,0) _) = ev (mul _ _) at he
-    simp only [ev_mul] at he
-    have h12 : ev (12,0) = 12 := by norm_num [ev]
-    rw [h12] at he
-    simp only [det_emb,edge_emb,mul_pow,Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 3)]
-    linear_combination he
+    exact code_identity ht
 
+theorem upper_seven : h 7 ≤ 8 :=
+  upper_of_properties properties.1 properties.2.1 properties.2.2
+
+theorem exact_count : numRadii (coordinateSet pt : Set ℝ²) = 8 := by
+  classical
+  have ht : ∀ t : Fin 8, ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ radiusCodeEq i j k t := by
+    unfold radiusCodeEq
+    decide +kernel
+  have attained (t : Fin 8) : Real.sqrt (sqRadius t) ∈ circleRadii (coordinateSet pt : Set ℝ²) := by
+    obtain ⟨i,j,k,ij,ik,jk,ht⟩ := ht t
+    apply triple_attains pt (pt_inj.ne ij) (pt_inj.ne ik) (pt_inj.ne jk) _ (code_identity ht)
+    simp only [pt, det_emb]
+    exact mul_ne_zero (by positivity) (ev_ne (tri_table i j k ij ik jk))
+  have eq : circleRadii (coordinateSet pt : Set ℝ²) = (radiusSet sqRadius : Set ℝ) := by
+    refine Set.Subset.antisymm properties.2.2 ?_
+    intro r hr
+    obtain ⟨t,_,rfl⟩ := Finset.mem_image.mp (show r ∈ radiusSet sqRadius from hr)
+    exact attained t
+  have pos (i : Fin 8) : 0 ≤ sqRadius i := by
+    have hs := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 33)
+    have hb : Real.sqrt 33 < 6 := by nlinarith [Real.sqrt_nonneg 33]
+    fin_cases i <;> norm_num [sqRadius, code, ev] <;> linarith
+  have inj : Function.Injective (fun i => Real.sqrt (sqRadius i)) := by
+    intro i j eq
+    by_contra ne
+    have nz : ∀ i j, i ≠ j → norm (sub (code i) (code j)) ≠ 0 := by decide +kernel
+    have hne := ev_ne (nz i j ne)
+    rw [ev_sub] at hne
+    exact hne (sub_eq_zero.mpr ((Real.sqrt_inj (pos _) (pos _)).mp eq))
+  rw [numRadii,eq,Set.ncard_coe_finset,radiusSet, Finset.card_image_of_injective _ inj]
+  simp
+
+#print axioms exact_count
 #print axioms upper_seven
 end Erdos831.Seven

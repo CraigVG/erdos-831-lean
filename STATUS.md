@@ -26,3 +26,9 @@ Seven-point upper bound checked, using exact pairs of rationals for a + b√33 a
 ```
 'Erdos831.Seven.upper_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+The converse inclusion for seven points is checked. Every listed squared radius occurs on a noncollinear triple. Each triple's Mathlib circumsphere realizes the corresponding radius, and the eight radii are distinct. Lake took 7.85 s after building the shared geometry module.
+
+```
+'Erdos831.Seven.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

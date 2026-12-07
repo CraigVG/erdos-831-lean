@@ -11,3 +11,12 @@ Stage 1 completed. Lake fetched all 2,422 dependency-cache entries requested for
 'Erdos831.h_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 This is the upstream witness inequality, without a concrete configuration.
+
+Stage 2 checkpoint. Five points are complete. Five.lean proves cardinality, upstream general position, and exact equality of the radius count to four. Four explicit centers establish attainment. Geometry.lean derives the radius identity and determinant tests from Mathlib distance and collinearity. FiveArithmetic.lean also checks the individual squared radii with their multiplicities. Local incremental default build took 3.87 s; the geometry module was previously built. Kernel reduction only.
+
+```
+'Erdos831.Five.upper_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos831.Five.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Six- and seven-point upper bounds and all universal lower bounds remain open in this repository.

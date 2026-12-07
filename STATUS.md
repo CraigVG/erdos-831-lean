@@ -113,3 +113,47 @@ The classification is now complete conditional on exactly the archived 2,330 geo
 'Erdos831.RankedPlane.Coverage.full' depends on axioms: [propext, Quot.sound]
 'Erdos831.RankedPlane.lower_six_of_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Hive handoff for the six-point exclusion replay (2026-12-07)
+
+The Palomar five-point submission uses commit `6eebec5de91d6a05bb7a5057eb5d4f43833b60c4`. The current six-point classification proves that the 2,330 named exclusions imply the lower bound. A finished equality requires the final two axiom reports below.
+
+The dedicated VM is `erdos831-h6-replay-20261207` in `us-central1-c`, project `plexus-168819`. It is an n2-highmem-48 spot instance with 48 vCPUs, 384 GiB RAM, 44 Lean replay workers and a four-hour maximum running duration. The separately attached 250 GiB balanced persistent disk is `erdos831-order-replay-20261207`, mounted at `/work/erdos831-replay-volume`. The private checkpoint location is `gs://plexus-168819-erdos831-h6/run-20261207/`. The bucket-writer service account is `erdos831-h6-replay@plexus-168819.iam.gserviceaccount.com`.
+
+Read the latest published counts and timestamp from any authenticated machine.
+
+```sh
+gcloud storage cat gs://plexus-168819-erdos831-h6/run-20261207/progress.json
+gcloud storage ls gs://plexus-168819-erdos831-h6/run-20261207/logs/
+gcloud compute instances describe erdos831-h6-replay-20261207 --zone=us-central1-c --project=plexus-168819 --format='value(status,lastStartTimestamp,lastStopTimestamp)'
+```
+
+The systemd unit `erdos831-h6.service` runs independently of SSH and starts on boot. It skips verified receipts on the proof disk, retries rejected reconstructions with the equality-sum rule and combines all 2,330 exclusions. Every completed shard contains up to 16 source files, their proof objects, axiom logs and timing receipts. The corresponding JSONL is individually readable under `shards/`. A completed run uploads `final-axioms.txt` and `verified-sources.tar.zst`. A failed run records `logs/driver-error.log`. If preempted, check progress and the remaining stage budget, then restart the same VM.
+
+```sh
+gcloud compute instances start erdos831-h6-replay-20261207 --zone=us-central1-c --project=plexus-168819
+gcloud compute ssh erdos831-h6-replay-20261207 --zone=us-central1-c --project=plexus-168819 --command='systemctl status erdos831-h6 --no-pager; journalctl -u erdos831-h6 -n 12 --no-pager'
+```
+
+To collect a successful assembly, verify both declarations in the published axiom report, then install the generated sources in the nested Replay package on the Hive Mac. Keep the archive and receipts outside Git. The commands assume the shell starts at the proof repository root.
+
+```sh
+gcloud storage cat gs://plexus-168819-erdos831-h6/run-20261207/final-axioms.txt
+mkdir -p .lake/hive-h6
+gcloud storage cp gs://plexus-168819-erdos831-h6/run-20261207/verified-sources.tar.zst .lake/hive-h6/
+tar --zstd -xf .lake/hive-h6/verified-sources.tar.zst -C Replay SixReplay SixReplay.lean
+gcloud storage cp gs://plexus-168819-erdos831-h6/run-20261207/checked.jsonl .lake/hive-h6/
+```
+
+The mathematical deliverables are `Erdos831.lower_six : 5 ≤ h 6` and `Erdos831.h_six : h 6 = 5`. Both must print exactly `[propext, Classical.choice, Quot.sound]`. The checked-source route on a cloud build host is `cd Replay && lake exe cache get && LEAN_NUM_THREADS=8 lake build SixReplay`. To assemble already-compiled shards on the prepared VM, restart the unit with `sudo systemctl start --no-block erdos831-h6.service`. Its driver invokes `scripts/check_six_result.py` with the archived transcript and replay directory. The assembly checks every source hash, compiles 146 group proofs, compiles the equality, then imports the final module in a fresh Lean process.
+
+If restoring the proof objects into an empty replay directory on a prepared Linux VM, download `shards/*.tar.zst` to temporary storage, unpack each archive at `/work/erdos831-replay-volume/replay`, and rebuild `checked.jsonl` by concatenating `shards/shard-*.jsonl` there. Keep the pinned runtime and EqualitySum module on the persistent disk. Restart the unit to check remaining cases.
+
+After collecting the artifacts, delete only the dedicated VM and its proof disk. The boot disk is auto-deleted with the VM. Verify that both filtered listings are empty. The GCS bucket must survive for the Hive handoff.
+
+```sh
+gcloud compute instances delete erdos831-h6-replay-20261207 --zone=us-central1-c --project=plexus-168819 --quiet
+gcloud compute disks delete erdos831-order-replay-20261207 --zone=us-central1-c --project=plexus-168819 --quiet
+gcloud compute instances list --project=plexus-168819 --filter='name=erdos831-h6-replay-20261207' --format='value(name)'
+gcloud compute disks list --project=plexus-168819 --filter='name=erdos831-order-replay-20261207' --format='value(name)'
+```

@@ -104,7 +104,6 @@ theorem code_identity {i j k t} (h : radiusCodeEq i j k t) :
     4 * det (pt i) (pt j) (pt k)^2 * ev (code t) =
       edgeSq (pt i) (pt j) * edgeSq (pt i) (pt k) * edgeSq (pt j) (pt k) := by
   apply Hyperbola.radius_eq (param_nz _) (param_nz _) (param_nz _)
-  have e := congrArg ev h
   unfold radiusCodeEq denominator numerator at h
   simpa only [Hyperbola.radiusDen,Hyperbola.radiusNum,param_sq,K_sq,denominator,numerator,
     map_mul,map_add,map_ofNat] using congrArg ev h
@@ -134,5 +133,29 @@ theorem properties : (coordinateSet pt).card = 6 ∧ InGeneralPosition (coordina
     exact ⟨t,code_identity ht⟩
 
 theorem upper_six : h 6 ≤ 5 := upper_of_properties properties.1 properties.2.1 properties.2.2
+theorem exact_count : numRadii (coordinateSet pt : Set ℝ²) = 5 := by
+  classical
+  have hit : ∀ t : Fin 5, ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ radiusCodeEq i j k t := by
+    unfold radiusCodeEq
+    decide +kernel
+  have eq : circleRadii (coordinateSet pt : Set ℝ²) = (radiusSet (fun t => ev (code t)) : Set ℝ) := by
+    refine Set.Subset.antisymm properties.2.2 ?_
+    intro r hr
+    obtain ⟨t,_,rfl⟩ := Finset.mem_image.mp (show r ∈ radiusSet (fun t => ev (code t)) from hr)
+    obtain ⟨i,j,k,ij,ik,jk,h⟩ := hit t
+    exact triple_attains pt (pt_inj.ne ij) (pt_inj.ne ik) (pt_inj.ne jk) (det_nz ij ik jk)
+      (code_identity h)
+  have positive_codes : ∀ t, posF (code t) := by decide +kernel
+  have inj : Function.Injective (fun t => Real.sqrt (ev (code t))) := by
+    intro t u h
+    by_contra ne
+    have tab : ∀ t u, t ≠ u → nn (code t-code u) ≠ 0 := by decide +kernel
+    apply ev_nz (tab t u ne)
+    rw [map_sub,sub_eq_zero]
+    exact (Real.sqrt_inj (posF_sound _ (positive_codes t)).le (posF_sound _ (positive_codes u)).le).mp h
+  rw [numRadii,eq,Set.ncard_coe_finset,radiusSet,Finset.card_image_of_injective _ inj]
+  simp
+
+#print axioms exact_count
 #print axioms upper_six
 end Erdos831.Six

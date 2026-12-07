@@ -38,3 +38,9 @@ Six-point upper bound checked. The coordinate proof uses the hyperbola parametri
 ```
 'Erdos831.Six.upper_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+Stage 2 complete. All three upper bounds and all three exact witness counts are kernel-checked. The default Lake build finished in 33.54 s with cached dependencies and earlier witness modules. Six-point attainment uses noncollinear triples and Mathlib circumspheres.
+
+```
+'Erdos831.Six.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

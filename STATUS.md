@@ -94,3 +94,5 @@ Palomar submission package for the five-point equality. Lean 4.35.0 and Mathlib 
 ```
 'Erdos831.Palomar.h_five' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+Six-point geometry, first checkpoint. For every five-point deletion of a hypothetical six-point counterexample, frame_of_deletion supplies the same four increasing radius values, actual incidence spheres, positive normalized distances and d01 = 1. Lean now proves the common-chord incircle implication, lifted circuit split and Grassmann–Plücker identity, the opposite-angle choice by q, all three pencil angle-addition branches, and strict monotonicity of crossed angle differences on the closed chord interval. The named geometric results depend on propext, Classical.choice and Quot.sound. These are sound constraint families; a link to the full emitted solver inputs and global coverage is still needed. No bulk exclusion replay has started.

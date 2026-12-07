@@ -8,14 +8,17 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 import argparse, hashlib, json, os, subprocess, time
 
-def case_source(path,word,order):
+def case_source(path,word,order,repair=False):
     source=path.read_text()
     typ=source.split('    (exclude : ',1)[1].split(') : False := by',1)[0]
     n=sum(order.index(c)*4**i for i,c in enumerate(word))
     imports='public import Smt\npublic import Smt.Real\npublic import Erdos831.RankWords\n'
+    if repair:
+        imports+='public import SixReplay.EqualitySum\n'
+    enable='enableEqualitySumReconstruction\n' if repair else ''
     source=source.replace('public import Erdos831.FiveSignOrder',imports+'public import Erdos831.FiveSignOrder')
     source=source.replace('end Erdos831.RankedPlane',f'''
-set_option maxHeartbeats 16000000 in
+{enable}set_option maxHeartbeats 16000000 in
 private theorem arithmetic : {typ} := by
   intros
   smt [*]
@@ -29,13 +32,13 @@ end Erdos831.RankedPlane''')
     return source
 
 def replay(task):
-    word,order,origin,out,plugin,digest,timeout=task
+    word,order,origin,out,plugin,digest,timeout,repair=task
     stem='C'+word+'_'+order
     old=origin/(stem+'.lean')
     if hashlib.sha256(old.read_bytes()).hexdigest()!=digest:
         raise ValueError('Geometry bridge changed: '+stem)
     path=out/'SixReplay'/(stem+'.lean')
-    path.write_text(case_source(old,word,order))
+    path.write_text(case_source(old,word,order,repair))
     log=out/'logs'/(stem+'.log')
     metric=log.with_suffix('.rss')
     product=out/'.lake/build/lib/lean/SixReplay'/(stem+'.olean')
@@ -53,6 +56,7 @@ def main():
     for k in ('transcript','bridges','output','plugin'):p.add_argument(k,type=Path)
     p.add_argument('--workers',type=int,default=12)
     p.add_argument('--timeout',type=int,default=180)
+    p.add_argument('--repair-failed',action='store_true',help='Retry previously rejected terms with the equality-sum proof rule')
     args=p.parse_args()
     origin=args.bridges.resolve();out=args.output.resolve()
     rows=[json.loads(s) for s in args.transcript.read_text().splitlines()]
@@ -61,9 +65,13 @@ def main():
     if keys!=set(valid) or len(keys)!=2330:raise SystemExit('Full geometric implication check is incomplete')
     for sub in ['SixReplay','logs','.lake/build/lib/lean/SixReplay']:(out/sub).mkdir(parents=True,exist_ok=True)
     receipt=out/'checked.jsonl'
-    done={(r['word'],r['order']) for r in map(json.loads,receipt.read_text().splitlines()) if r['valid']} if receipt.exists() else set()
+    prior=list(map(json.loads,receipt.read_text().splitlines())) if receipt.exists() else []
+    done={(r['word'],r['order']) for r in prior if r['valid']}
+    todo=keys-done
+    if args.repair_failed:
+        todo &= {(r['word'],r['order']) for r in prior if not r['valid']}
     os.environ['LEAN_NUM_THREADS']='1'
-    jobs=[(*k,origin,out,args.plugin.resolve(),valid[k],args.timeout) for k in sorted(keys-done)]
+    jobs=[(*k,origin,out,args.plugin.resolve(),valid[k],args.timeout,args.repair_failed) for k in sorted(todo)]
     with receipt.open('a') as stream, ProcessPoolExecutor(args.workers) as pool:
         pending=[pool.submit(replay,j) for j in jobs]
         for future in as_completed(pending):

@@ -57,3 +57,7 @@ The 28 direction exclusions now apply to actual labelled Euclidean configuration
 ```
 'Erdos831.Laurent.impossible_toric_word' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+The seven remaining nonexceptional representatives have twelve non-toric reduced systems. On the VM, all twelve polynomial contradictions in ReducedCases.lean checked with only standard axioms in 66.89 s total. The generator splits on linear pivot coefficients, including zero-coefficient cases, and emits identities checked by linear_combination and ring. These theorems concern the displayed reduced equations and guards. Transporting each actual configuration through the sign branches and to those particular input polynomials remains.
+
+Coloring.lean constructs ten actual triangle circles and a legal three-colour word from an assumed admissible five-point counterexample. Reindex.lean transports a realization across orbit membership. Coordinates.lean proves the common coordinate-consistency equation, normalized coordinate recovery and the radius expression used during reduction.

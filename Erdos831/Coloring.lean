@@ -64,7 +64,7 @@ theorem name_triangles (P : Finset ℝ²) (gp : InGeneralPosition (P : Set ℝ²
     have h : f ⟨i,hi⟩ = f ⟨j,hj⟩ := Fin.ext ((idx ⟨i,hi⟩).symm.trans (eq.trans (idx ⟨j,hj⟩)))
     exact congrArg Subtype.val (color.injective h)
 
-private theorem sphere_ne {w} (L : Labelled w) {a b c d i j : Nat}
+theorem sphere_ne {w} (L : Labelled w) {a b c d i j : Nat}
     (ha : a<5) (hb : b<5) (hc : c<5) (hd : d<5)
     (ab : a≠b) (ac : a≠c) (ad : a≠d) (bc : b≠c) (bd : b≠d) (cd : c≠d)
     (A : L.p a ∈ L.sphere i) (B : L.p b ∈ L.sphere i)

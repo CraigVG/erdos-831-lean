@@ -1,5 +1,5 @@
 """Resume on the proof disk, publish verified shards, and assemble the final theorem."""
-import json
+import shutil
 import os
 import subprocess
 import sys
@@ -20,16 +20,36 @@ def run():
     plugin = smt / ".lake/packages/cvc5/.lake/build/lib/libcvc5_cvc5.so"
     scripts = Path(__file__).resolve().parent
     transcript = RUNTIME / "cert-cvc5.jsonl"
+    # Lean resolves the top-level SixReplay package from the first search path.
+    # Install the reconstruction extension there as well when restoring shards.
+    case_dir = ROOT / ".lake/build/lib/lean/SixReplay"
+    case_dir.mkdir(parents=True, exist_ok=True)
+    for src in (palomar / "Replay/.lake/build/lib/lean/SixReplay").glob("EqualitySum.*"):
+        shutil.copyfile(src, case_dir / src.name)
+    (ROOT / "SixReplay").mkdir(exist_ok=True)
+    shutil.copyfile(palomar / "Replay/SixReplay/EqualitySum.lean", ROOT / "SixReplay/EqualitySum.lean")
+    receipts = ROOT / "checked.jsonl"
+    if receipts.exists():
+        data = receipts.read_bytes()
+        if data and not data.endswith(b"\n"):
+            complete = data.rfind(b"\n") + 1
+            (ROOT / "interrupted-receipt.txt").write_bytes(data[complete:])
+            receipts.write_bytes(data[:complete])
+    else:
+        receipts.touch()
     valid = [r for r in latest().values() if r["valid"]]
     for row in valid:
         obj = ROOT / ".lake/build/lib/lean/SixReplay" / ("C"+row["word"]+"_"+row["order"]+".olean")
         if not obj.is_file():
             raise RuntimeError("Restore the missing shard before resuming: " + str(obj))
     # Import a previously accepted theorem before starting workers after a VM move.
-    first = valid[0]
-    stem = first["word"]+"_"+first["order"]
-    probe = subprocess.run(["lean","--stdin"], input=f"import SixReplay.C{stem}\n#print axioms Erdos831.RankedPlane.excluded_{stem}\n",
-                           text=True, capture_output=True, check=True)
+    if valid:
+        first = valid[0]
+        stem = first["word"]+"_"+first["order"]
+        query = f"import SixReplay.C{stem}\n#print axioms Erdos831.RankedPlane.excluded_{stem}\n"
+    else:
+        query = "import Erdos831.Classification\n#print axioms Erdos831.RankedPlane.lower_six_of_exclusions\n"
+    probe = subprocess.run(["lean","--stdin"], input=query, text=True, capture_output=True, check=True)
     if "[propext, Classical.choice, Quot.sound]" not in probe.stdout:
         raise RuntimeError("Checkpoint import has an unexpected axiom report")
     (ROOT / "import-check.log").write_text(probe.stdout)

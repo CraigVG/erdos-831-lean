@@ -38,6 +38,8 @@ def upload(path, name):
 
 def latest():
     receipts = ROOT / "checked.jsonl"
+    if not receipts.exists():
+        return {}
     lines = receipts.read_bytes().splitlines(keepends=True)
     rows = [json.loads(line) for line in lines if line.endswith(b"\n")]
     return {(r["word"], r["order"]): r for r in rows}
@@ -87,6 +89,16 @@ def checkpoint(phase, final=False):
     pending = [(i, batch, rows) for i,batch in enumerate(batches)
                if all(rows.get(k, {}).get("valid") for k in batch)
                and not (folder / f"shard-{i:03d}.uploaded").exists()]
+    for key,row in rows.items():
+        if row["valid"]:
+            continue
+        stem = "C" + "_".join(key)
+        log = ROOT / "logs" / (stem + ".log")
+        marker = folder / (stem + ".failure")
+        digest = hashlib.sha256(log.read_bytes()).hexdigest()
+        if not marker.is_file() or marker.read_text() != digest:
+            upload(log, "failures/" + log.name)
+            marker.write_text(digest)
     def progress():
         packet = {"phase": phase, "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                   "kernel_checked": sum(r["valid"] for r in rows.values()), "total": 2330,

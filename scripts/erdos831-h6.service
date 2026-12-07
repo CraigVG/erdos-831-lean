@@ -1,0 +1,18 @@
+[Unit]
+Description=Kernel-check and archive the Erdos 831 six-point exclusions
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=/work/erdos831-replay-volume
+ConditionPathExists=/work/erdos831-replay-volume/driver/cloud_six_run.py
+
+[Service]
+Type=oneshot
+User=craigvandergalien
+WorkingDirectory=/work/erdos831-replay-volume/driver
+ExecStart=/usr/bin/python3 -u /work/erdos831-replay-volume/driver/cloud_six_run.py
+ExecStartPost=+/usr/bin/systemctl --no-block poweroff
+TimeoutStartSec=infinity
+KillMode=control-group
+
+[Install]
+WantedBy=multi-user.target

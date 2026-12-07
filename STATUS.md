@@ -84,3 +84,7 @@ Stage 4 partial results. Lean proves the six-point deletion join for the 46 reta
 ```
 
 All five sampled ordered exclusions now have Lean-SMT kernel reconstructions using only the standard axioms, as measured in FEASIBILITY.md. These pilot theorems assume the solver constraints. The geometric implication needed for the six-point bound and the much larger seven-point reconstruction are open.
+
+Final clean project build for the published proof sources (only a copyright comment changed afterward): 5 min 28.91 s, GNU time maximum RSS 19,480,496 KiB, exit code 0, with cached external dependencies. All five final declarations printed the three standard axioms. The build emitted tactic-style linter warnings in generated chart proofs.
+
+The public proof repository is CraigVG/erdos-831-lean. The formal-conjectures fork branch erdos-831-small-cases contains only h_five. Its changed module passes the upstream warning-as-error build, and the upstream Lake test driver passed locally. The docstring links the proof; the formal_proof annotation must wait for an actual five-point Palomar entry. The existing four-point Szekeres entry is unrelated to this registration. Palomar requires a module-based Comparator package, metadata and repository-write authentication. No registry submission or upstream PR was opened.

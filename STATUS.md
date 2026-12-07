@@ -46,3 +46,9 @@ Stage 2 complete. All three upper bounds and all three exact witness counts are 
 ```
 
 Stage 3 in progress. LowerFive.chord_rule proves that three distinct circles through two distinct fixed points cannot all have the same radius. LowerFive.exceptional_obstruction proves that the exceptional orbit's two polynomial equations admit no real A,B,C with A²,B² < 1 and A ≠ B. This is the elimination/positivity step only; obtaining these equations from an arbitrary configuration is still required. Lean reports only standard axioms for exceptional_obstruction (22 s incremental build). The archived Singular JSON stores decisions and timings but no polynomial multipliers.
+
+In the first direct-coordinate certificate experiment, sequential saturation gave 160,964 bytes of intermediate identities for the first orbit, then timed out at 180 s before reaching the unit ideal. The script checks each emitted membership identity in Singular; this partial file is not Lean evidence. Switched to signed Laurent monomials. On the cloud VM, the 28 orbit certificates occupy 3,680 bytes in DirectionCases.lean. The module checked in 3.2 s (8.67 s including dependencies). The subsequent local theorem connects the checker to inconsistent systems of equations and guards:
+```
+'Erdos831.Laurent.toric_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+An application to arbitrary five-point configurations still needs the geometric reduction, orbit coverage and the eight remaining representatives. FiniteRadii.lean establishes finiteness of the upstream radius set and the existence of a coloring from a cardinality bound.

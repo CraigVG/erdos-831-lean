@@ -1,6 +1,10 @@
-import Erdos831
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+module
+
+public import Erdos831
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 open EuclideanGeometry
 namespace Erdos831

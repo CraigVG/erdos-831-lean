@@ -1,6 +1,10 @@
-import Erdos831.LowerFive
-import Erdos831.Six
-import Erdos831.Seven
+module
+
+public import Erdos831.LowerFive
+public import Erdos831.Six
+public import Erdos831.Seven
+
+@[expose] public section
 
 open EuclideanGeometry
 namespace Erdos831

@@ -1,5 +1,9 @@
-import Erdos831.Directions
-import Erdos831.DirectionExclusions
+module
+
+public import Erdos831.Directions
+public import Erdos831.DirectionExclusions
+
+@[expose] public section
 
 open EuclideanGeometry
 namespace Erdos831.Laurent

@@ -1,4 +1,8 @@
-import Erdos831.Coloring
+module
+
+public import Erdos831.Coloring
+
+@[expose] public section
 
 namespace Erdos831.Laurent
 open EuclideanGeometry

@@ -17,18 +17,18 @@ for a in words:
   q=pack(w[i] for i in [0,1,3,6]);e=pack(w[i] for i in [2,4,7,5,8,9])
   masks[q]|=1<<e
 out=Path(sys.argv[2]);out.mkdir(exist_ok=True)
-head='import Erdos831.Join\nnamespace Erdos831.Join\nset_option maxRecDepth 32768\nset_option maxHeartbeats 4000000\n'
+head='module\n\npublic import Erdos831.Join\n\n@[expose] public section\n\nnamespace Erdos831.Join\nset_option maxRecDepth 32768\nset_option maxHeartbeats 4000000\n'
 lines=[head,'def inputs : List (List Nat) := ['+','.join(map(lit,words))+']',
        'def masks : List Nat := ['+','.join(map(hex,masks))+']','def mask (n : Nat) := masks[n]!',
        'theorem mask_cover : (projections inputs).all (fun e => (mask e.1).testBit e.2) = true := by decide +kernel','end Erdos831.Join']
 (out/'Data.lean').write_text('\n'.join(lines)+'\n')
 for g in range(6):
- lines=['import Erdos831.SixJoin.Data','namespace Erdos831.Join','set_option maxRecDepth 32768','set_option maxHeartbeats 4000000']
+ lines=['module','','public import Erdos831.SixJoin.Data','','@[expose] public section','','namespace Erdos831.Join','set_option maxRecDepth 32768','set_option maxHeartbeats 4000000']
  for i in range(g*8,min(g*8+8,len(words))):
   lines.append(f'theorem checked{i} : rowCheck mask {lit(words[i])} = true := by decide +kernel')
  lines.append('end Erdos831.Join')
  (out/f'Part{g}.lean').write_text('\n'.join(lines)+'\n')
-lines=[f'import Erdos831.SixJoin.Part{g}' for g in range(6)]
+lines=['module','']+[f'public import Erdos831.SixJoin.Part{g}' for g in range(6)]+['','@[expose] public section','']
 lines+=['namespace Erdos831.Join',
 '''theorem six_join {a : List Nat} (ha : a ∈ inputs) {lo hi : Nat} (hl : lo<4096) (hh : hi<256)
     (dels : ∀ d : Fin 5, ((quadKeys a)[d.val]!,extension lo hi d.val) ∈ projections inputs) : False := by

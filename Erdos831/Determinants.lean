@@ -1,4 +1,8 @@
-import Erdos831.Witness
+module
+
+public import Erdos831.Witness
+
+@[expose] public section
 
 open EuclideanGeometry
 namespace Erdos831

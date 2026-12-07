@@ -1,6 +1,10 @@
-import Erdos831.Coordinates
-import Erdos831.CenterIdentities
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import Erdos831.Coordinates
+public import Erdos831.CenterIdentities
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+
+@[expose] public section
 
 open EuclideanGeometry ComplexConjugate
 namespace Erdos831.Centers

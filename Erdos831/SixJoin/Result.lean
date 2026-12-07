@@ -1,9 +1,13 @@
-import Erdos831.SixJoin.Part0
-import Erdos831.SixJoin.Part1
-import Erdos831.SixJoin.Part2
-import Erdos831.SixJoin.Part3
-import Erdos831.SixJoin.Part4
-import Erdos831.SixJoin.Part5
+module
+
+public import Erdos831.SixJoin.Part0
+public import Erdos831.SixJoin.Part1
+public import Erdos831.SixJoin.Part2
+public import Erdos831.SixJoin.Part3
+public import Erdos831.SixJoin.Part4
+public import Erdos831.SixJoin.Part5
+
+@[expose] public section
 namespace Erdos831.Join
 theorem six_join {a : List Nat} (ha : a ∈ inputs) {lo hi : Nat} (hl : lo<4096) (hh : hi<256)
     (dels : ∀ d : Fin 5, ((quadKeys a)[d.val]!,extension lo hi d.val) ∈ projections inputs) : False := by

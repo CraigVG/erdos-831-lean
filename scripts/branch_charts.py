@@ -87,4 +87,4 @@ if __name__=='__main__':
     for w,details in data.items():
         if w=='0011221220' or all(isinstance(e,str) for e in details):continue
         imports,src=build(w,details)
-        (out/f'W{w}.lean').write_text('\n'.join(['import '+i for i in imports]+['namespace Erdos831.Laurent','set_option maxHeartbeats 4000000','set_option maxRecDepth 8192']+src+[f'#print axioms geometric_{w}','end Erdos831.Laurent'])+'\n')
+        (out/f'W{w}.lean').write_text('\n'.join(['module','']+['public import '+i for i in imports]+['','@[expose] public section','','namespace Erdos831.Laurent','set_option maxHeartbeats 4000000','set_option maxRecDepth 8192']+src+[f'#print axioms geometric_{w}','end Erdos831.Laurent'])+'\n')

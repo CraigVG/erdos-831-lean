@@ -149,7 +149,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('geometry',type=Path);parser.add_argument('out',type=Path)
     args=parser.parse_args()
-    lines=['import Erdos831.Geometry','namespace Erdos831.LowerFive','set_option maxHeartbeats 4000000','set_option maxRecDepth 8192']
+    lines=['module','','public import Erdos831.Geometry','','@[expose] public section','','namespace Erdos831.LowerFive','set_option maxHeartbeats 4000000','set_option maxRecDepth 8192']
     start=[(1,tuple(int(i==j) for i in range(9))) for j in range(-1,9)]
     for w,details in sorted(json.loads(args.geometry.read_text())['patterns'].items()):
         if w=='0011221220' or all(isinstance(e,str) for e in details):continue

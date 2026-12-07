@@ -88,3 +88,9 @@ All five sampled ordered exclusions now have Lean-SMT kernel reconstructions usi
 Final clean project build for the published proof sources (only a copyright comment changed afterward): 5 min 28.91 s, GNU time maximum RSS 19,480,496 KiB, exit code 0, with cached external dependencies. All five final declarations printed the three standard axioms. The build emitted tactic-style linter warnings in generated chart proofs.
 
 The public proof repository is CraigVG/erdos-831-lean. The formal-conjectures fork branch erdos-831-small-cases contains only h_five. Its changed module passes the upstream warning-as-error build, and the upstream Lake test driver passed locally. The docstring links the proof; the formal_proof annotation must wait for an actual five-point Palomar entry. The existing four-point Szekeres entry is unrelated to this registration. Palomar requires a module-based Comparator package, metadata and repository-write authentication. No registry submission or upstream PR was opened.
+
+Palomar submission package for the five-point equality. Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The clean build took 5 min 19.40 s and reported 10,930,288 KiB maximum RSS. All 62 Lean sources have module headers. Challenge is 96 lines, 4,108 bytes and fixes all definitions. Palomar's intake parsers accepted the Comparator configuration and metadata. Sandboxed Lake Comparator returned “Your solution is okay!” and con-ron accepted the 49,731-declaration Solution export. The optional NanoDa replay was terminated at the host memory cap (69,559,616 KiB RSS); it produced no mathematical verdict. Palomar's binding policy treats such a capacity failure as advisory. No submission was sent.
+
+```
+'Erdos831.Palomar.h_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

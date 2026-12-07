@@ -1,4 +1,8 @@
-import Erdos831.SixJoin.Data
+module
+
+public import Erdos831.SixJoin.Data
+
+@[expose] public section
 namespace Erdos831.Join
 set_option maxRecDepth 32768
 set_option maxHeartbeats 4000000

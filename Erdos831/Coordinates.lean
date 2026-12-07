@@ -1,4 +1,8 @@
-import Erdos831.Labelled
+module
+
+public import Erdos831.Labelled
+
+@[expose] public section
 
 namespace Erdos831.Laurent
 open Direction EuclideanGeometry

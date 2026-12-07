@@ -10,7 +10,7 @@ out=Path(sys.argv[2])
 ts=list(combinations(range(5),3))
 vertex=[[ts.index(tuple(sorted(p[i] for i in t))) for t in ts] for p in permutations(range(5))]
 def fmt(w): return "["+",".join(w)+"]"
-src=["import Erdos831.WordCoverage","namespace Erdos831.Laurent","set_option maxRecDepth 8192",
+src=["module","","public import Erdos831.WordCoverage","","@[expose] public section","","namespace Erdos831.Laurent","set_option maxRecDepth 8192",
      "set_option maxHeartbeats 4000000"]
 names=[]; total=0
 for i,w in enumerate(words):

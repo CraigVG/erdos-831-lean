@@ -114,7 +114,7 @@ if __name__=='__main__':
     parser.add_argument('out',type=Path)
     args=parser.parse_args()
     words=json.loads(args.geometry.read_text())['patterns']
-    out=['import Erdos831.DirectionWords','namespace Erdos831.Laurent','def toricCases : List (List Nat × Cert) := [']
+    out=['module','','public import Erdos831.DirectionWords','','@[expose] public section','','namespace Erdos831.Laurent','def toricCases : List (List Nat × Cert) := [']
     results=[]
     for word in sorted(words):
         c=certificate(rows(word))

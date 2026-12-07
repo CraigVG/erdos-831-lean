@@ -1,4 +1,8 @@
-import Erdos831.DirectionWords
+module
+
+public import Erdos831.DirectionWords
+
+@[expose] public section
 namespace Erdos831.Laurent
 def toricCases : List (List Nat × Cert) := [
   ([0,0,1,0,1,2,0,2,1,2],(.guard 30 [0,-1,0,0,-1,1,1,0,-1,-1])),

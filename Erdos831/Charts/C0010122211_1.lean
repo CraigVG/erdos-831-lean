@@ -1,5 +1,9 @@
-import Erdos831.BranchGeometry
-import Erdos831.ReducedCases
+module
+
+public import Erdos831.BranchGeometry
+public import Erdos831.ReducedCases
+
+@[expose] public section
 namespace Erdos831.Laurent
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8192

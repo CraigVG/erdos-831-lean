@@ -1,6 +1,10 @@
-import Erdos831.Coloring
-import Erdos831.CenterGeometry
-import Erdos831.Exceptional
+module
+
+public import Erdos831.Coloring
+public import Erdos831.CenterGeometry
+public import Erdos831.Exceptional
+
+@[expose] public section
 
 open EuclideanGeometry ComplexConjugate
 namespace Erdos831.Centers

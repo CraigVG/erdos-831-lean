@@ -1,4 +1,8 @@
-import Erdos831.DirectionCases
+module
+
+public import Erdos831.DirectionCases
+
+@[expose] public section
 
 namespace Erdos831.Laurent
 

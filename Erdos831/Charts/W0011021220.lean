@@ -1,5 +1,9 @@
-import Erdos831.Charts.C0011021220_0
-import Erdos831.Charts.C0011021220_1
+module
+
+public import Erdos831.Charts.C0011021220_0
+public import Erdos831.Charts.C0011021220_1
+
+@[expose] public section
 namespace Erdos831.Laurent
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 8192

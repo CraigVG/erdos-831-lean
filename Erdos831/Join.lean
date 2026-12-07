@@ -1,4 +1,8 @@
-import Erdos831.WordCoverage
+module
+
+public import Erdos831.WordCoverage
+
+@[expose] public section
 
 namespace Erdos831.Join
 open Laurent

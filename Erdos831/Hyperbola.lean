@@ -1,4 +1,8 @@
-import Erdos831.Witness
+module
+
+public import Erdos831.Witness
+
+@[expose] public section
 
 namespace Erdos831.Hyperbola
 open EuclideanGeometry

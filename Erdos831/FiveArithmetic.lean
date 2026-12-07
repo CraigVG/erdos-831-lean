@@ -1,4 +1,8 @@
-import Mathlib.Data.Rat.Defs
+module
+
+public import Mathlib.Data.Rat.Defs
+
+@[expose] public section
 
 namespace Erdos831.Five
 

@@ -178,4 +178,4 @@ if __name__=='__main__':
         for k,(v,r) in enumerate(slope_branches(start,rs)):
             code=branch(word,k,v,r,joins)
             if code:
-                (out/f'C{word}_{k}.lean').write_text('import Erdos831.BranchGeometry\nimport Erdos831.ReducedCases\nnamespace Erdos831.Laurent\nset_option maxHeartbeats 8000000\nset_option maxRecDepth 8192\n'+code+'\nend Erdos831.Laurent\n')
+                (out/f'C{word}_{k}.lean').write_text('module\n\npublic import Erdos831.BranchGeometry\npublic import Erdos831.ReducedCases\n\n@[expose] public section\n\nnamespace Erdos831.Laurent\nset_option maxHeartbeats 8000000\nset_option maxRecDepth 8192\n'+code+'\nend Erdos831.Laurent\n')

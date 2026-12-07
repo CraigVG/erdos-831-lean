@@ -1,4 +1,8 @@
-import Erdos831.Coordinates
+module
+
+public import Erdos831.Coordinates
+
+@[expose] public section
 
 namespace Erdos831.Laurent
 open EuclideanGeometry Direction

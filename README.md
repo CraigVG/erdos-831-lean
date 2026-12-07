@@ -14,7 +14,7 @@ The three witness cardinalities are proved by the declarations named `exact_coun
 
 ## Build and inspect
 
-Install elan, clone the repository, and run the following commands from its root. The toolchain file selects Lean 4.33.1 and Lake pins Mathlib to 0df444a360eaa60ab8c11dca51a86af692955474. The generated certificates are committed. No solver is needed for this build.
+Install elan, clone the repository, and run the following commands from its root. The toolchain file selects Lean 4.35.0 and Lake pins Mathlib to 56a005855ea17e0b0958f73ec801ae140b0a1679. The generated certificates are committed. No solver is needed for this build.
 
 ```sh
 lake exe cache get
@@ -38,6 +38,10 @@ LEAN
 'Erdos831.Six.upper_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos831.Seven.upper_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+## Palomar comparison
+
+The root-level [Challenge](Challenge.lean) fixes every definition, imports only Mathlib, and leaves the five-point assertion as the single challenge hole. [Solution](Solution.lean) proves the same assertion. The Comparator configuration selects `Erdos831.Palomar.h_five` and has an empty definition list because every definition in the statement has its value specified. The human maintainer and the AI roles are recorded in [formalization.yaml](formalization.yaml).
 
 ## Sources and authorship
 

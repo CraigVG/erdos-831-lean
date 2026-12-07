@@ -1,4 +1,8 @@
-import Erdos831.Geometry
+module
+
+public import Erdos831.Geometry
+
+@[expose] public section
 namespace Erdos831.LowerFive
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 8192

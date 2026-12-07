@@ -1,6 +1,10 @@
-import Erdos831.Geometry
-import Erdos831.FiveArithmetic
-import Mathlib.Tactic.NormNum
+module
+
+public import Erdos831.Geometry
+public import Erdos831.FiveArithmetic
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 open EuclideanGeometry
 namespace Erdos831.Five

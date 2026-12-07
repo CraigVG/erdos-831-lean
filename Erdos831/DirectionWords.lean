@@ -1,4 +1,8 @@
-import Erdos831.Laurent
+module
+
+public import Erdos831.Laurent
+
+@[expose] public section
 
 namespace Erdos831.Laurent
 

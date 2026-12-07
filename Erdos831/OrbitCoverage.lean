@@ -1,4 +1,8 @@
-import Erdos831.WordCoverage
+module
+
+public import Erdos831.WordCoverage
+
+@[expose] public section
 namespace Erdos831.Laurent
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.QuadraticAlgebra.Basic
-import Erdos831.Geometry
+module
+
+public import Mathlib.Algebra.QuadraticAlgebra.Basic
+public import Erdos831.Geometry
+
+@[expose] public section
 
 namespace Erdos831.Radical
 variable {R : Type*} [CommRing R]

@@ -1,7 +1,11 @@
-import Erdos831.Labelled
-import Erdos831.FiniteRadii
-import Erdos831.Chord
-import Erdos831.WordCoverage
+module
+
+public import Erdos831.Labelled
+public import Erdos831.FiniteRadii
+public import Erdos831.Chord
+public import Erdos831.WordCoverage
+
+@[expose] public section
 
 open EuclideanGeometry
 namespace Erdos831.Laurent

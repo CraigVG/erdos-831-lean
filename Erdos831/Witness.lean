@@ -1,5 +1,9 @@
-import Erdos831.Geometry
-import Mathlib.Geometry.Euclidean.Circumcenter
+module
+
+public import Erdos831.Geometry
+public import Mathlib.Geometry.Euclidean.Circumcenter
+
+@[expose] public section
 
 open EuclideanGeometry
 namespace Erdos831

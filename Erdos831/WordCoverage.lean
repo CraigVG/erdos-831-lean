@@ -1,5 +1,9 @@
-import Erdos831.DirectionWords
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Erdos831.DirectionWords
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 namespace Erdos831.Laurent
 

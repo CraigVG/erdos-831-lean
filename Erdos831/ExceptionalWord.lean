@@ -1,4 +1,8 @@
-import Erdos831.ExceptionalPoints
+module
+
+public import Erdos831.ExceptionalPoints
+
+@[expose] public section
 
 open EuclideanGeometry ComplexConjugate
 namespace Erdos831.Centers

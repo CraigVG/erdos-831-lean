@@ -17,10 +17,14 @@ limitations under the License.
 
 -- Definition excerpts from google-deepmind/formal-conjectures
 -- revision 599cfdfc8758de33186b134b3da34563305b7e9c.
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Geometry.Euclidean.Triangle
-import Mathlib.Geometry.Euclidean.Sphere.Basic
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Euclidean.Triangle
+public import Mathlib.Geometry.Euclidean.Sphere.Basic
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
 
 scoped[EuclideanGeometry] notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 

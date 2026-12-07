@@ -1,14 +1,18 @@
-import Erdos831.Five
-import Erdos831.OrbitCoverage
-import Erdos831.Reindex
-import Erdos831.ExceptionalWord
-import Erdos831.Charts.W0010120211
-import Erdos831.Charts.W0010122211
-import Erdos831.Charts.W0011021200
-import Erdos831.Charts.W0011021202
-import Erdos831.Charts.W0011021212
-import Erdos831.Charts.W0011021220
-import Erdos831.Charts.W0011122010
+module
+
+public import Erdos831.Five
+public import Erdos831.OrbitCoverage
+public import Erdos831.Reindex
+public import Erdos831.ExceptionalWord
+public import Erdos831.Charts.W0010120211
+public import Erdos831.Charts.W0010122211
+public import Erdos831.Charts.W0011021200
+public import Erdos831.Charts.W0011021202
+public import Erdos831.Charts.W0011021212
+public import Erdos831.Charts.W0011021220
+public import Erdos831.Charts.W0011122010
+
+@[expose] public section
 
 namespace Erdos831
 open EuclideanGeometry Laurent

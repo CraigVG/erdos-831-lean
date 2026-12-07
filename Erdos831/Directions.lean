@@ -1,4 +1,8 @@
-import Erdos831.Determinants
+module
+
+public import Erdos831.Determinants
+
+@[expose] public section
 
 open EuclideanGeometry
 namespace Erdos831.Direction

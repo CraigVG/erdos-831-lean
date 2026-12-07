@@ -1,5 +1,9 @@
-import Erdos831.Quadratic
-import Erdos831.Hyperbola
+module
+
+public import Erdos831.Quadratic
+public import Erdos831.Hyperbola
+
+@[expose] public section
 
 namespace Erdos831.Six
 open Radical EuclideanGeometry

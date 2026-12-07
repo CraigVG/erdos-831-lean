@@ -27,3 +27,17 @@ Source: preprint v1.0.1, sections 4–5, and the verification bundle's six-seven
 The conditional six-point join passed a cloud kernel build in 63.03 s. GNU time reported 8,862,768 KiB maximum RSS (8.45 GiB). The input is the 46 ordered rows retained in the primary cvc5 transcript. Lean checks the projected masks against their vertex permutations and exhausts the ten new ranks after fixing the first deletion up to relabelling. This is a check of the join conditional on the local-order list.
 
 Five evenly spaced entries in the sorted list of 2,330 exclusions were tested. With cvc5 1.0.3, two runs returned `unsat` then terminated without a proof. Three returned 315,523–584,242 bytes of Alethe text containing undefined proof steps. With cvc5 1.4.2, the same five queries all emitted proofs (103,955–2,300,443 bytes) without the rule names `undefined`, `hole` or `trust` in the sampled text. The newer output is evidence for investigating proof reconstruction, not a Lean theorem. Input translation and geometric soundness are separate obligations.
+
+## Lean reconstruction pilot
+
+Lean-SMT revision 128ec3262463d18cf78931a4f5dd4adf4a9e489c, built against this project's Lean and Mathlib, reconstructed all five sampled exclusions. The driver was scripts/lra_lean_pilot.py with the verification bundle's angles.py and signs.py. These theorems take the translated linear constraints as hypotheses. All five axiom reports contain exactly propext, Classical.choice and Quot.sound.
+
+| Word | Order | Seconds | Maximum RSS (KiB) |
+|---|---|---:|---:|
+| 0010120213 | 0123 | 23.76 | 5255484 |
+| 0011021313 | 3102 | 17.45 | 4682864 |
+| 0011121232 | 2301 | 20.59 | 4794712 |
+| 0011123230 | 1032 | 18.99 | 4707692 |
+| 0012333220 | 3210 | 44.33 | 6416360 |
+
+At these rates, checking 2,330 cases sequentially would take 11–29 hours. Seven-point sign queries differ in shape and size, so these measurements cannot establish their runtime. Scaling the five-point pilot alone cannot prove the bound. The missing implication includes the 2/3 circuit sign split for lifted points, incircle sign comparisons, normalized angle addition on every pencil, and strict ordering of differences of inverse-sine angles. The geometric filters used before the solver also need proofs. An alternative prototype retaining unordered local direction constraints left 60 five-point types and 67,415 six-point extensions after testing every deletion.

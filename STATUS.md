@@ -82,3 +82,5 @@ Stage 4 partial results. Lean proves the six-point deletion join for the 46 reta
 'Erdos831.four_le_h_six' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos831.four_le_h_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+All five sampled ordered exclusions now have Lean-SMT kernel reconstructions using only the standard axioms, as measured in FEASIBILITY.md. These pilot theorems assume the solver constraints. The geometric implication needed for the six-point bound and the much larger seven-point reconstruction are open.

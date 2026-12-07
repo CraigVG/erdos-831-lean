@@ -67,3 +67,10 @@ All 59,049 named five-point colorings are covered by OrbitCoverage.lean. It reco
 'Erdos831.Laurent.orbit_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos831.Centers.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+Stage 3 complete. The five-point equality is proved for the upstream h. A hypothetical counterexample yields a legal three-colour assignment. Orbit coverage and vertex reindexing put it in one of 36 cases. The proof closes 28 via signed direction equations, seven via the remaining geometric chart and polynomial certificates, and one via the real obstruction. The seven chart-level final theorems each report standard axioms.
+```
+'Erdos831.lower_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos831.h_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+The expensive enumeration module took 300 s in the final dependency build. Generated chart source is approximately 612 KiB. No sorry, new axioms or native_decide shortcuts occur in these proofs.

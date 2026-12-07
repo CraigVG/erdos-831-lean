@@ -52,3 +52,8 @@ In the first direct-coordinate certificate experiment, sequential saturation gav
 'Erdos831.Laurent.toric_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 An application to arbitrary five-point configurations still needs the geometric reduction, orbit coverage and the eight remaining representatives. FiniteRadii.lean establishes finiteness of the upstream radius set and the existence of a coloring from a cardinality bound.
+
+The 28 direction exclusions now apply to actual labelled Euclidean configurations. Directions.lean derives the reflected-angle equation from equal sphere radii and a nonzero incircle determinant. Determinants.lean derives the required nonvanishing from noncollinearity and nonconcyclicity. Labelled.lean checks the incidence of every chord and supplies all signed equations and guards to the certificate checker.
+```
+'Erdos831.Laurent.impossible_toric_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

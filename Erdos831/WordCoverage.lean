@@ -5,9 +5,12 @@ namespace Erdos831.Laurent
 
 def pack (w : List Nat) := w.foldr (fun digit acc => digit+3*acc) 0
 def unpack (i : Nat) := List.ofFn (fun j : Fin 10 => i/3^j.val%3)
-def colMaps := (List.range 3).permutations
-def vertexMaps := (List.range 5).permutations.map fun p =>
-  triples.map fun t => triples.idxOf ((t.map (fun v => p[v]!)).mergeSort)
+def perms : Nat → List (List Nat)
+  | 0 => [[]]
+  | n+1 => (perms n).flatMap fun p => (List.range (n+1)).map fun i => p.take i ++ n::p.drop i
+def colMaps := perms 3
+def vertexMaps := (perms 5).map fun p =>
+  triples.map fun t => triples.findIdx (fun s => t.all fun i => s.contains p[i]!)
 def orbit (w : List Nat) := vertexMaps.flatMap fun v =>
   colMaps.map fun c => pack (v.map fun j => c[w[j]!]!)
 

@@ -15,12 +15,23 @@ def guardRows : List V := (triples.flatMap fun
   | [i,j,k,l] => some (edge i k+edge j l-edge i l-edge j k)
   | _ => none)
 
-def wordRows (w : List Nat) : List Rel := triples.zipIdx.flatMap fun (t,i) =>
+structure ChordPair where
+  i : Nat
+  j : Nat
+  p : Nat
+  q : Nat
+  r : Nat
+  s : Nat
+
+def chordPairs : List ChordPair := triples.zipIdx.flatMap fun (t,i) =>
   triples.zipIdx.filterMap fun (u,j) => do
-    guard (i < j && w[i]! == w[j]!)
+    guard (i < j)
     let [p,q] := t.filter (· ∈ u) | none
     let [r] := t.filter (· ∉ u) | none
     let [s] := u.filter (· ∉ t) | none
-    return (edge p r + edge p s - edge q r - edge q s,false)
+    return ⟨i,j,p,q,r,s⟩
+
+def wordRows (w : List Nat) : List Rel := (chordPairs.filter fun c => w[c.i]! == w[c.j]!).map
+  fun c => (edge c.p c.r + edge c.p c.s - edge c.q c.r - edge c.q c.s,false)
 
 end Erdos831.Laurent

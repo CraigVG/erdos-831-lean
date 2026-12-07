@@ -1,3 +1,317 @@
 module
 
-public import SixReplay.C0010120213_0123
+public import Erdos831.Classification
+public import SixReplay.Groups.G0
+public import SixReplay.Groups.G1
+public import SixReplay.Groups.G2
+public import SixReplay.Groups.G3
+public import SixReplay.Groups.G4
+public import SixReplay.Groups.G5
+public import SixReplay.Groups.G6
+public import SixReplay.Groups.G7
+public import SixReplay.Groups.G8
+public import SixReplay.Groups.G9
+public import SixReplay.Groups.G10
+public import SixReplay.Groups.G11
+public import SixReplay.Groups.G12
+public import SixReplay.Groups.G13
+public import SixReplay.Groups.G14
+public import SixReplay.Groups.G15
+public import SixReplay.Groups.G16
+public import SixReplay.Groups.G17
+public import SixReplay.Groups.G18
+public import SixReplay.Groups.G19
+public import SixReplay.Groups.G20
+public import SixReplay.Groups.G21
+public import SixReplay.Groups.G22
+public import SixReplay.Groups.G23
+public import SixReplay.Groups.G24
+public import SixReplay.Groups.G25
+public import SixReplay.Groups.G26
+public import SixReplay.Groups.G27
+public import SixReplay.Groups.G28
+public import SixReplay.Groups.G29
+public import SixReplay.Groups.G30
+public import SixReplay.Groups.G31
+public import SixReplay.Groups.G32
+public import SixReplay.Groups.G33
+public import SixReplay.Groups.G34
+public import SixReplay.Groups.G35
+public import SixReplay.Groups.G36
+public import SixReplay.Groups.G37
+public import SixReplay.Groups.G38
+public import SixReplay.Groups.G39
+public import SixReplay.Groups.G40
+public import SixReplay.Groups.G41
+public import SixReplay.Groups.G42
+public import SixReplay.Groups.G43
+public import SixReplay.Groups.G44
+public import SixReplay.Groups.G45
+public import SixReplay.Groups.G46
+public import SixReplay.Groups.G47
+public import SixReplay.Groups.G48
+public import SixReplay.Groups.G49
+public import SixReplay.Groups.G50
+public import SixReplay.Groups.G51
+public import SixReplay.Groups.G52
+public import SixReplay.Groups.G53
+public import SixReplay.Groups.G54
+public import SixReplay.Groups.G55
+public import SixReplay.Groups.G56
+public import SixReplay.Groups.G57
+public import SixReplay.Groups.G58
+public import SixReplay.Groups.G59
+public import SixReplay.Groups.G60
+public import SixReplay.Groups.G61
+public import SixReplay.Groups.G62
+public import SixReplay.Groups.G63
+public import SixReplay.Groups.G64
+public import SixReplay.Groups.G65
+public import SixReplay.Groups.G66
+public import SixReplay.Groups.G67
+public import SixReplay.Groups.G68
+public import SixReplay.Groups.G69
+public import SixReplay.Groups.G70
+public import SixReplay.Groups.G71
+public import SixReplay.Groups.G72
+public import SixReplay.Groups.G73
+public import SixReplay.Groups.G74
+public import SixReplay.Groups.G75
+public import SixReplay.Groups.G76
+public import SixReplay.Groups.G77
+public import SixReplay.Groups.G78
+public import SixReplay.Groups.G79
+public import SixReplay.Groups.G80
+public import SixReplay.Groups.G81
+public import SixReplay.Groups.G82
+public import SixReplay.Groups.G83
+public import SixReplay.Groups.G84
+public import SixReplay.Groups.G85
+public import SixReplay.Groups.G86
+public import SixReplay.Groups.G87
+public import SixReplay.Groups.G88
+public import SixReplay.Groups.G89
+public import SixReplay.Groups.G90
+public import SixReplay.Groups.G91
+public import SixReplay.Groups.G92
+public import SixReplay.Groups.G93
+public import SixReplay.Groups.G94
+public import SixReplay.Groups.G95
+public import SixReplay.Groups.G96
+public import SixReplay.Groups.G97
+public import SixReplay.Groups.G98
+public import SixReplay.Groups.G99
+public import SixReplay.Groups.G100
+public import SixReplay.Groups.G101
+public import SixReplay.Groups.G102
+public import SixReplay.Groups.G103
+public import SixReplay.Groups.G104
+public import SixReplay.Groups.G105
+public import SixReplay.Groups.G106
+public import SixReplay.Groups.G107
+public import SixReplay.Groups.G108
+public import SixReplay.Groups.G109
+public import SixReplay.Groups.G110
+public import SixReplay.Groups.G111
+public import SixReplay.Groups.G112
+public import SixReplay.Groups.G113
+public import SixReplay.Groups.G114
+public import SixReplay.Groups.G115
+public import SixReplay.Groups.G116
+public import SixReplay.Groups.G117
+public import SixReplay.Groups.G118
+public import SixReplay.Groups.G119
+public import SixReplay.Groups.G120
+public import SixReplay.Groups.G121
+public import SixReplay.Groups.G122
+public import SixReplay.Groups.G123
+public import SixReplay.Groups.G124
+public import SixReplay.Groups.G125
+public import SixReplay.Groups.G126
+public import SixReplay.Groups.G127
+public import SixReplay.Groups.G128
+public import SixReplay.Groups.G129
+public import SixReplay.Groups.G130
+public import SixReplay.Groups.G131
+public import SixReplay.Groups.G132
+public import SixReplay.Groups.G133
+public import SixReplay.Groups.G134
+public import SixReplay.Groups.G135
+public import SixReplay.Groups.G136
+public import SixReplay.Groups.G137
+public import SixReplay.Groups.G138
+public import SixReplay.Groups.G139
+public import SixReplay.Groups.G140
+public import SixReplay.Groups.G141
+public import SixReplay.Groups.G142
+public import SixReplay.Groups.G143
+public import SixReplay.Groups.G144
+public import SixReplay.Groups.G145
+
+@[expose] public section
+namespace Erdos831.RankedPlane.Replay
+set_option maxRecDepth 32768
+def buckets := [bucket0,bucket1,bucket2,bucket3,bucket4,bucket5,bucket6,bucket7,bucket8,bucket9,bucket10,bucket11,bucket12,bucket13,bucket14,bucket15,bucket16,bucket17,bucket18,bucket19,bucket20,bucket21,bucket22,bucket23,bucket24,bucket25,bucket26,bucket27,bucket28,bucket29,bucket30,bucket31,bucket32,bucket33,bucket34,bucket35,bucket36,bucket37,bucket38,bucket39,bucket40,bucket41,bucket42,bucket43,bucket44,bucket45,bucket46,bucket47,bucket48,bucket49,bucket50,bucket51,bucket52,bucket53,bucket54,bucket55,bucket56,bucket57,bucket58,bucket59,bucket60,bucket61,bucket62,bucket63,bucket64,bucket65,bucket66,bucket67,bucket68,bucket69,bucket70,bucket71,bucket72,bucket73,bucket74,bucket75,bucket76,bucket77,bucket78,bucket79,bucket80,bucket81,bucket82,bucket83,bucket84,bucket85,bucket86,bucket87,bucket88,bucket89,bucket90,bucket91,bucket92,bucket93,bucket94,bucket95,bucket96,bucket97,bucket98,bucket99,bucket100,bucket101,bucket102,bucket103,bucket104,bucket105,bucket106,bucket107,bucket108,bucket109,bucket110,bucket111,bucket112,bucket113,bucket114,bucket115,bucket116,bucket117,bucket118,bucket119,bucket120,bucket121,bucket122,bucket123,bucket124,bucket125,bucket126,bucket127,bucket128,bucket129,bucket130,bucket131,bucket132,bucket133,bucket134,bucket135,bucket136,bucket137,bucket138,bucket139,bucket140,bucket141,bucket142,bucket143,bucket144,bucket145]
+theorem complete : buckets.flatten = Filters.rejected := by decide +kernel
+private def Sound (bs : List (List Nat)) := ∀ l ∈ bs, ∀ n ∈ l, Excluded n
+private theorem addBucket {l t} (head : ∀ n ∈ l, Excluded n) (tail : Sound t) :
+    Sound (l::t) := List.forall_mem_cons.mpr ⟨head,tail⟩
+private theorem allBuckets : Sound buckets :=
+  addBucket sound0 <|
+  addBucket sound1 <|
+  addBucket sound2 <|
+  addBucket sound3 <|
+  addBucket sound4 <|
+  addBucket sound5 <|
+  addBucket sound6 <|
+  addBucket sound7 <|
+  addBucket sound8 <|
+  addBucket sound9 <|
+  addBucket sound10 <|
+  addBucket sound11 <|
+  addBucket sound12 <|
+  addBucket sound13 <|
+  addBucket sound14 <|
+  addBucket sound15 <|
+  addBucket sound16 <|
+  addBucket sound17 <|
+  addBucket sound18 <|
+  addBucket sound19 <|
+  addBucket sound20 <|
+  addBucket sound21 <|
+  addBucket sound22 <|
+  addBucket sound23 <|
+  addBucket sound24 <|
+  addBucket sound25 <|
+  addBucket sound26 <|
+  addBucket sound27 <|
+  addBucket sound28 <|
+  addBucket sound29 <|
+  addBucket sound30 <|
+  addBucket sound31 <|
+  addBucket sound32 <|
+  addBucket sound33 <|
+  addBucket sound34 <|
+  addBucket sound35 <|
+  addBucket sound36 <|
+  addBucket sound37 <|
+  addBucket sound38 <|
+  addBucket sound39 <|
+  addBucket sound40 <|
+  addBucket sound41 <|
+  addBucket sound42 <|
+  addBucket sound43 <|
+  addBucket sound44 <|
+  addBucket sound45 <|
+  addBucket sound46 <|
+  addBucket sound47 <|
+  addBucket sound48 <|
+  addBucket sound49 <|
+  addBucket sound50 <|
+  addBucket sound51 <|
+  addBucket sound52 <|
+  addBucket sound53 <|
+  addBucket sound54 <|
+  addBucket sound55 <|
+  addBucket sound56 <|
+  addBucket sound57 <|
+  addBucket sound58 <|
+  addBucket sound59 <|
+  addBucket sound60 <|
+  addBucket sound61 <|
+  addBucket sound62 <|
+  addBucket sound63 <|
+  addBucket sound64 <|
+  addBucket sound65 <|
+  addBucket sound66 <|
+  addBucket sound67 <|
+  addBucket sound68 <|
+  addBucket sound69 <|
+  addBucket sound70 <|
+  addBucket sound71 <|
+  addBucket sound72 <|
+  addBucket sound73 <|
+  addBucket sound74 <|
+  addBucket sound75 <|
+  addBucket sound76 <|
+  addBucket sound77 <|
+  addBucket sound78 <|
+  addBucket sound79 <|
+  addBucket sound80 <|
+  addBucket sound81 <|
+  addBucket sound82 <|
+  addBucket sound83 <|
+  addBucket sound84 <|
+  addBucket sound85 <|
+  addBucket sound86 <|
+  addBucket sound87 <|
+  addBucket sound88 <|
+  addBucket sound89 <|
+  addBucket sound90 <|
+  addBucket sound91 <|
+  addBucket sound92 <|
+  addBucket sound93 <|
+  addBucket sound94 <|
+  addBucket sound95 <|
+  addBucket sound96 <|
+  addBucket sound97 <|
+  addBucket sound98 <|
+  addBucket sound99 <|
+  addBucket sound100 <|
+  addBucket sound101 <|
+  addBucket sound102 <|
+  addBucket sound103 <|
+  addBucket sound104 <|
+  addBucket sound105 <|
+  addBucket sound106 <|
+  addBucket sound107 <|
+  addBucket sound108 <|
+  addBucket sound109 <|
+  addBucket sound110 <|
+  addBucket sound111 <|
+  addBucket sound112 <|
+  addBucket sound113 <|
+  addBucket sound114 <|
+  addBucket sound115 <|
+  addBucket sound116 <|
+  addBucket sound117 <|
+  addBucket sound118 <|
+  addBucket sound119 <|
+  addBucket sound120 <|
+  addBucket sound121 <|
+  addBucket sound122 <|
+  addBucket sound123 <|
+  addBucket sound124 <|
+  addBucket sound125 <|
+  addBucket sound126 <|
+  addBucket sound127 <|
+  addBucket sound128 <|
+  addBucket sound129 <|
+  addBucket sound130 <|
+  addBucket sound131 <|
+  addBucket sound132 <|
+  addBucket sound133 <|
+  addBucket sound134 <|
+  addBucket sound135 <|
+  addBucket sound136 <|
+  addBucket sound137 <|
+  addBucket sound138 <|
+  addBucket sound139 <|
+  addBucket sound140 <|
+  addBucket sound141 <|
+  addBucket sound142 <|
+  addBucket sound143 <|
+  addBucket sound144 <|
+  addBucket sound145 <|
+  fun _ h => False.elim (List.not_mem_nil h)
+theorem checked (n : Nat) (h : n ∈ Filters.rejected) : Excluded n := by
+  rw [←complete] at h
+  obtain ⟨l,hl,h⟩ := List.mem_flatten.mp h
+  exact allBuckets l hl n h
+end Erdos831.RankedPlane.Replay
+namespace Erdos831
+theorem lower_six : 5 ≤ h 6 := RankedPlane.lower_six_of_exclusions RankedPlane.Replay.checked
+theorem h_six : h 6 = 5 := Nat.le_antisymm Six.upper_six lower_six
+#print axioms lower_six
+#print axioms h_six
+end Erdos831

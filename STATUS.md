@@ -166,3 +166,14 @@ gcloud iam service-accounts delete erdos831-h6-replay@plexus-168819.iam.gservice
 ```
 
 Handoff verified at 21:10 UTC on December 7. The shared machine was preempted after 724 unique exclusions. The dedicated machine imported a saved theorem and printed the three standard axioms, started 44 Lean workers under its boot-enabled systemd unit, and advanced the disk receipt count to 729 unique kernel-checked exclusions with zero unresolved failures. GCS already held 45 complete shards. The shared machine is TERMINATED. The temporary runtime staging disk was detached, deleted and its filtered listing returned empty. The dedicated VM and proof disk remain allocated for the handoff.
+
+## Six-point equality complete (2026-12-07)
+
+The cloud replay kernel-checked all 2,330 archived exclusions (146 shards, 0 failures; finished 21:39 UTC). The assembly checked every source hash, compiled the 146 group proofs and the equality, then imported the final module in a fresh Lean process:
+
+```
+'Erdos831.lower_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos831.h_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The 2,330 generated sources are in Replay/SixReplay/ (about 293 MB). On the Hive Mac their SHA-256 hashes were re-checked against the replay transcript: 2,330 match, 0 mismatch, 0 missing. No sorry, native_decide or new axiom occurs. Build route: `cd Replay && lake exe cache get && LEAN_NUM_THREADS=8 lake build SixReplay` on a large build host. The replay VM and its proof disk were deleted after collection; the checkpoint bucket keeps the receipts. The seven-point lower bound has not been started.

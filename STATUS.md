@@ -20,3 +20,9 @@ Stage 2 checkpoint. Five points are complete. Five.lean proves cardinality, upst
 ```
 
 Six- and seven-point upper bounds and all universal lower bounds remain open in this repository.
+
+Seven-point upper bound checked, using exact pairs of rationals for a + b√33 and the √3 scale on the vertical coordinate. The ordered triangle and quadruple tables reduce in the kernel. Incremental Lake build 7.94 s.
+
+```
+'Erdos831.Seven.upper_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

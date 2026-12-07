@@ -25,13 +25,10 @@ sources:
       - {name: "Google Gemini", role: "Independent reimplementations and review of the preprint"}
       - {name: "Anthropic Claude", role: "Coordination"}
     note: "The comparison covers the five-point result of version 1.0.1."
-  - title: "Formal Conjectures, Erdős problem 831"
-    type: "formalization"
-    relationship: "adapts"
-    id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/831.lean"
-    authors: ["The Formal Conjectures Authors"]
-    license: "Apache-2.0"
-    note: "The Challenge fixes the upstream definitions of general position, the radius count and its minimum."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/831.lean"
+    relationship: "builds-on"
+    note: "Formal Conjectures, Erdős problem 831 (Apache-2.0). The Challenge reuses its definitions of general position, the radius count and its minimum; it is not a mathematical source for the five-point equality."
 status:
   scope: "The compared theorem states h(5) = 4. The repository also proves upper bounds for six and seven points. Those witnesses are outside this submission."
   sorry_count: 0

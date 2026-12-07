@@ -41,3 +41,9 @@ Lean-SMT revision 128ec3262463d18cf78931a4f5dd4adf4a9e489c, built against this p
 | 0012333220 | 3210 | 44.33 | 6416360 |
 
 At these rates, checking 2,330 cases sequentially would take 11–29 hours. Seven-point sign queries differ in shape and size, so these measurements cannot establish their runtime. Scaling the five-point pilot alone cannot prove the bound. The missing implication includes the 2/3 circuit sign split for lifted points, incircle sign comparisons, normalized angle addition on every pencil, and strict ordering of differences of inverse-sine angles. The geometric filters used before the solver also need proofs. An alternative prototype retaining unordered local direction constraints left 60 five-point types and 67,415 six-point extensions after testing every deletion.
+
+## Measured estimate at the dedicated-VM handoff
+
+The first 724 unique, unconditional six-point replay cases used a median 22.315 seconds per Lean worker, a 95th percentile of 33.685 seconds and peak RSS of 5,749,976 KiB. The measured sum was 16,942.48 worker-seconds. All 2,330 geometry bridges and the conditional six-point classification had already passed separately.
+
+For seven points, the independent archive records 160,285 infeasible fixed-sign masks across 104,364 words. Its cvc5 decision pass took 699.44 seconds on 52 workers. Applying the measured six-point median to those masks gives about 994 worker-hours, or 22.6 hours at ideal 44-worker utilization. This estimate covers only that replay pass. Query shapes differ, and the cost of sign completeness, the 22,735,654 six-prefix enumeration, the 842 full-system exclusions, and the seven terminal algebraic cases has not been measured in Lean. No seven-point lower-bound replay was started.

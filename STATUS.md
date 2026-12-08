@@ -177,3 +177,7 @@ The cloud replay kernel-checked all 2,330 archived exclusions (146 shards, 0 fai
 ```
 
 The 2,330 generated sources are in Replay/SixReplay/ (about 293 MB). On the Hive Mac their SHA-256 hashes were re-checked against the replay transcript: 2,330 match, 0 mismatch, 0 missing. No sorry, native_decide or new axiom occurs. Build route: `cd Replay && lake exe cache get && LEAN_NUM_THREADS=8 lake build SixReplay` on a large build host. The replay VM and its proof disk were deleted after collection; the checkpoint bucket keeps the receipts. The seven-point lower bound has not been started.
+
+## Seven-point pilot (2026-12-07)
+
+Lean checked 200 sampled mask exclusions, all 39 branches of 20 sampled full-system words, 40 local sign-coverage probes and two conditional Gram contradictions. A 32-seed profile makes exhaustive prefix certification the dominant cost. The direct traversal scenario is $7,000–$46,000 in spot compute. The recommendation is to require one complete seed certificate with shared subproofs before funding a full run. Measurements, assumptions and remaining geometry obligations are in [H7_PILOT.md](H7_PILOT.md).

@@ -1,0 +1,2 @@
+'H7Pilot.merge_iff' depends on axioms: [propext, Quot.sound]
+'H7Pilot.reject_sound' depends on axioms: [propext, Quot.sound]

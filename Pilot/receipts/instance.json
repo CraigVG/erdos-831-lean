@@ -1,0 +1,13 @@
+{
+  "creationTimestamp": "2026-12-07T16:51:17.998-08:00",
+  "lastStartTimestamp": "2026-12-07T16:51:24.130-08:00",
+  "machineType": "https://www.googleapis.com/compute/v1/projects/plexus-168819/zones/us-central1-c/machineTypes/n2-highmem-48",
+  "name": "erdos831-h7-pilot",
+  "scheduling": {
+    "maxRunDuration": {
+      "nanos": 0,
+      "seconds": "5400"
+    },
+    "provisioningModel": "SPOT"
+  }
+}

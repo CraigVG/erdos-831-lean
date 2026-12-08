@@ -1,0 +1,9 @@
+H7Bits32.lean:14:417: warning: exponent 343 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+H7Bits32.lean:15:403: warning: exponent 343 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+H7Bits32.lean:16:520: warning: exponent 343 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+H7Bits32.lean:17:547: warning: exponent 343 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+H7Bits32.lean:18:466: warning: exponent 343 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+H7Bits32.lean:19:439: warning: exponent 343 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+H7Bits32.lean:20:437: warning: exponent 343 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+H7Bits32.lean:21:383: warning: exponent 343 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'bitmap7' depends on axioms: [propext]

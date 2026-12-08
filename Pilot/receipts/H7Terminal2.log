@@ -1,0 +1,26 @@
+/home/craigvandergalien/H7Terminal2.lean:21:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [n0, n1, n2, n3] at he
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/craigvandergalien/H7Terminal2.lean:6:62: warning: Variable name `h2` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h2
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'terminal2' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/craigvandergalien/H7Terminal2.lean:27:57: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/craigvandergalien/H7Terminal2.lean:30:57: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/craigvandergalien/H7Terminal2.lean:27:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/craigvandergalien/H7Terminal2.lean:30:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'gram2' depends on axioms: [propext, Classical.choice, Quot.sound]

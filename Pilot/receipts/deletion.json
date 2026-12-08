@@ -1,0 +1,8 @@
+[
+  {
+    "endTime": "2026-12-07T17:06:45.316-08:00",
+    "operationType": "delete",
+    "status": "DONE",
+    "targetLink": "https://www.googleapis.com/compute/v1/projects/plexus-168819/zones/us-central1-c/instances/erdos831-h7-pilot"
+  }
+]

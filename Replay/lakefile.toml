@@ -6,17 +6,18 @@ defaultTargets = ["Challenge", "Solution"]
 name = "erdos831"
 path = ".."
 
-[[require]]
-name = "smt"
-git = "https://github.com/ufmg-smite/lean-smt.git"
-rev = "8e85c2e25b0f2b67aa0afc8f8896a1f28069accd"
 
 [[lean_lib]]
 name = "SixReplay"
-plugins = ["@cvc5/cvc5:shared"]
 
 [[lean_lib]]
 name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "Smt"
+
+[[lean_lib]]
+name = "FrozenCvc5"

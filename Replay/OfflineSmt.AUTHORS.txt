@@ -1,0 +1,32 @@
+--- lean-smt (pinned upstream AUTHORS) ---
+The authors, designers, and main contributors to lean-smt are listed below.
+lean-smt's copyright is held by these individuals and the affiliated
+institutions at the time of their contributions (note that some authors have
+had more than one affiliated institution). See the file LICENSE for details on
+the copyright and licensing of lean-smt.
+
+The developers and authors of lean-smt are:
+
+Current:
+  Haniel Barbosa, Universidade Federal de Minas Gerais
+  Tomaz Mascarenhas, Universidade Federal de Minas Gerais
+  Abdalrhman Mohamed, The University of Iowa
+  Cesare Tinelli, The University of Iowa
+
+The developers who contributed to lean-smt are:
+  Wojciech Nawrocki, SRI International, Carnegie Mellon University
+
+--- lean-cvc5 (pinned upstream AUTHORS) ---
+The authors, designers, and main contributors to lean-cvc5 are listed below.
+lean-cvc5's copyright is held by these individuals and the affiliated
+institutions at the time of their contributions (note that some authors have
+had more than one affiliated institution). See the file LICENSE for details on
+the copyright and licensing of lean-cvc5.
+
+The developers and authors of lean-cvc5 are:
+
+Current:
+  Haniel Barbosa, Universidade Federal de Minas Gerais
+  Clark Barrett, Stanford University
+  Abdalrhman Mohamed, Stanford University
+  Cesare Tinelli, The University of Iowa

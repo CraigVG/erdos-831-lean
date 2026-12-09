@@ -39,14 +39,14 @@ automation:
     - method: "agent"
       models: ["OpenAI Codex", "Anthropic Claude"]
       framework: "T3 Code"
-      tool_setup: "Codex wrote Lean proof code and certificate generators. Claude coordinated the task. Lean tactics, exact geometric identities, exhaustive case coverage, and Lean-SMT reconstruction of 2,330 exclusions using cvc5 check the proofs. The external solver proposes proofs that Lean reconstructs and checks."
+      tool_setup: "Codex wrote Lean proof code and certificate generators. Claude coordinated the task. Lean tactics, exact geometric identities, exhaustive case coverage, and pure-Lean reconstruction of 2,330 stored arithmetic certificates check the proofs. cvc5 generated the proof data once; neither cvc5 nor a native solver binding is required for the Solution build."
   notes: "Craig Vander Galien directed the project and maintains the substantive proof repository. All proof writing was performed by AI."
 fidelity:
   divergences: "None known for the submitted equality. The six-point lower bound uses five-point deletion classification, geometric reductions, finite case coverage and 2,330 kernel-checked ordered exclusions. The upper bound is an explicit configuration."
 review:
   status: "Underlying proof mechanically checked; registry package pending"
   reviewers: []
-  notes: "Craig Vander Galien did not independently check the mathematics. The underlying six-point equality was kernel-checked at the proof revision. The Palomar wrapper has not passed registry verification. The pinned cvc5 dependency requires a release download during a fresh build, which is incompatible with the current network-isolated Solution build."
+  notes: "Craig Vander Galien did not independently check the mathematics. The underlying six-point equality was kernel-checked at the proof revision. The Palomar wrapper has not passed registry verification. The submission includes the solver-independent reconstruction and embedded certificates; registry verification has not yet been performed."
 alignment:
   namespace: "Erdos831"
   statements:

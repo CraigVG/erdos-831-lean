@@ -16,7 +16,7 @@ The three witness cardinalities are proved by the declarations named `exact_coun
 
 ## Build and inspect
 
-Install elan, clone the repository, and run the following commands from its root. The toolchain file selects Lean 4.35.0 and Lake pins Mathlib to 56a005855ea17e0b0958f73ec801ae140b0a1679. The root project builds the five-point result, witnesses, and six-point geometric classification. The full six-point replay is a separate nested Lake project and uses Lean-SMT and cvc5.
+Install elan, clone the repository, and run the following commands from its root. The toolchain file selects Lean 4.35.0 and Lake pins Mathlib to 56a005855ea17e0b0958f73ec801ae140b0a1679. The root project builds the five-point result, witnesses, and six-point geometric classification. The full six-point replay is a separate nested Lake project. It includes pure-Lean replay of the stored ordered-exclusion certificates.
 
 ```sh
 lake exe cache get
@@ -45,7 +45,7 @@ LEAN
 
 The [Challenge](Replay/Challenge.lean) fixes the formal-conjectures definitions, imports only Mathlib, and leaves the six-point equality as its single challenge hole. [Solution](Replay/Solution.lean) imports the checked `SixReplay` assembly and proves the same equality. [Comparator](Replay/comparator.json) selects only `Erdos831.Palomar.h_six`. The maintainer and the AI roles are recorded in [formalization.yaml](Replay/formalization.yaml).
 
-The nested project pins the Lean-SMT and cvc5 dependencies used to reconstruct the 2,330 ordered exclusions. The original six-point kernel check reported only `propext`, `Classical.choice`, and `Quot.sound` for `Erdos831.h_six`. The intended local rebuild on a sufficiently large host is:
+The nested project contains the 2,330 ordered exclusions as embedded finite proof certificates and their pure-Lean reconstruction. Its manifest uses only the pinned Mathlib dependencies and the contained geometry project. The original six-point kernel check reported only `propext`, `Classical.choice`, and `Quot.sound` for `Erdos831.h_six`. To rebuild on a sufficiently large Linux host:
 
 ```sh
 cd Replay
@@ -53,7 +53,7 @@ lake exe cache get
 lake build Challenge Solution
 ```
 
-**Registry compatibility limitation:** the pinned lean-cvc5 Lake build downloads its native solver release and generates bindings. Palomar's fresh network-isolated verifier cannot perform that download. This package is a preparation snapshot, not a validated Palomar submission. The solver dependency must be made reproducibly buildable under the registry's published rules before registration; do not commit prebuilt proof or native artifacts.
+After pinned Git dependencies and the trusted Mathlib cache are materialized, the Challenge and Solution build needs no network or external solver. The source and regeneration format are described in [OfflineSmt.NOTICE.md](Replay/OfflineSmt.NOTICE.md). On Linux with bubblewrap installed, run `lake comparator --config comparator.json` in `Replay` to compare the two declarations. Palomar performs its own mechanical and editorial verification; a checked local build is not a registry entry.
 
 ## Sources and authorship
 

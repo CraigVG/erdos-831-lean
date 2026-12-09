@@ -1,0 +1,57 @@
+version: "v0.4"
+project:
+  name: "The minimum number of distinct circumradii for six points"
+  description: >-
+    Every six-point set in the real Euclidean plane with no three collinear
+    and no four concyclic determines at least five distinct circumradii.
+    A set attaining five proves that this is the minimum.
+  authors: ["Craig Vander Galien"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Craig Vander Galien"]
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "52C35"]
+sources:
+  - title: "Small values of the minimum number of distinct circumradii"
+    type: "preprint"
+    relationship: "formalizes"
+    id: "10.5281/zenodo.24939293"
+    location: "https://doi.org/10.5281/zenodo.24946008"
+    authors:
+      - name: "Craig Vander Galien"
+        orcid: "0009-0002-7714-2210"
+    contributors:
+      - {name: "OpenAI Codex", role: "Proofs, computations, verification code and preprint draft"}
+      - {name: "Google Gemini", role: "Independent reimplementations and review of the preprint"}
+      - {name: "Anthropic Claude", role: "Coordination"}
+    note: "The comparison covers the six-point result of version 1.0.1."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/599cfdfc8758de33186b134b3da34563305b7e9c/FormalConjectures/ErdosProblems/831.lean"
+    relationship: "builds-on"
+    note: "Formal Conjectures, Erdős problem 831 (Apache-2.0). The Challenge reuses its definitions of general position, the radius count and its minimum; it is not a mathematical source for the six-point equality."
+status:
+  scope: "The compared theorem states h(6) = 5. The five-point equality and the seven-point upper bound are outside this submission. No seven-point equality or asymptotic bound is claimed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex", "Anthropic Claude"]
+      framework: "T3 Code"
+      tool_setup: "Codex wrote Lean proof code and certificate generators. Claude coordinated the task. Lean tactics, exact geometric identities, exhaustive case coverage, and Lean-SMT reconstruction of 2,330 exclusions using cvc5 check the proofs. The external solver proposes proofs that Lean reconstructs and checks."
+  notes: "Craig Vander Galien directed the project and maintains the substantive proof repository. All proof writing was performed by AI."
+fidelity:
+  divergences: "None known for the submitted equality. The six-point lower bound uses five-point deletion classification, geometric reductions, finite case coverage and 2,330 kernel-checked ordered exclusions. The upper bound is an explicit configuration."
+review:
+  status: "Underlying proof mechanically checked; registry package pending"
+  reviewers: []
+  notes: "Craig Vander Galien did not independently check the mathematics. The underlying six-point equality was kernel-checked at the proof revision. The Palomar wrapper has not passed registry verification. The pinned cvc5 dependency requires a release download during a fresh build, which is incompatible with the current network-isolated Solution build."
+alignment:
+  namespace: "Erdos831"
+  statements:
+    - source: "Six-point theorem in the preprint"
+      lean: "Erdos831.Palomar.h_six"
+      module: "Solution"
+      status: "proved"
+      note: "The theorem uses the formal-conjectures minimum over finite sets in general position."

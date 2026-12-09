@@ -1,6 +1,6 @@
 name = "erdos831-replay"
 version = "0.1.0"
-defaultTargets = ["SixReplay"]
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "erdos831"
@@ -14,3 +14,9 @@ rev = "8e85c2e25b0f2b67aa0afc8f8896a1f28069accd"
 [[lean_lib]]
 name = "SixReplay"
 plugins = ["@cvc5/cvc5:shared"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

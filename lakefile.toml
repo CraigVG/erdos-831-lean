@@ -1,6 +1,6 @@
 name = "erdos831"
 version = "0.1.0"
-defaultTargets = ["Erdos831", "Challenge", "Solution"]
+defaultTargets = ["Erdos831"]
 
 [[require]]
 name = "mathlib"
@@ -10,9 +10,3 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[lean_lib]]
 globs = ["Erdos831", "Erdos831.+"]
 name = "Erdos831"
-
-[[lean_lib]]
-name = "Challenge"
-
-[[lean_lib]]
-name = "Solution"

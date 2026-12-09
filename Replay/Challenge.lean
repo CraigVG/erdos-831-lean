@@ -89,8 +89,8 @@ noncomputable def h (n : ℕ) : ℕ :=
   sInf {k : ℕ | ∃ P : Finset ℝ², P.card = n ∧ InGeneralPosition (P : Set ℝ²) ∧
     numRadii (P : Set ℝ²) = k}
 
-/-- Five points in general position determine at least four distinct circumradii,
+/-- Six points in general position determine at least five distinct circumradii,
 and this minimum is attained. -/
-theorem Palomar.h_five : h 5 = 4 := by sorry
+theorem Palomar.h_six : h 6 = 5 := by sorry
 
 end Erdos831
